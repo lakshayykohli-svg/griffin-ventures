@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  /* Self-hosted Fontsource stacks */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Sampled directly from @griffin.ventures brand assets */
+  --brand-crimson: #BD1225;
+  --brand-crimson-deep: #5C0305;
+  --brand-crimson-velvet: #4A040E;
+  --brand-crimson-mid: #7F0A1B;
+  --brand-crimson-radiant: #E01E37;
+  --brand-glow: rgba(189, 18, 37, 0.36);
+
+  /* Diplomatic Metallic Accents */
+  --brand-gold: #D4AF37;
+  --brand-gold-champagne: #C9B38C;
+
+  /* Dual Canvas Surfaces */
+  --canvas-dark: #09090B;
+  --canvas-dark-elevated: #121216;
+  --canvas-light: #F7F5F0;
+  --canvas-light-warm: #EDE9DF;
+
+  /* Typography */
+  --text-light: #F5F4F0;
+  --text-dark: #111113;
+  --text-muted: #8C8C94;
+
+  /* Hairlines */
+  --hairline-dark: rgba(255, 255, 255, 0.08);
+  --hairline-light: rgba(17, 17, 19, 0.11);
+  --hairline-gold: rgba(201, 179, 140, 0.28);
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background-color: var(--canvas-dark);
+  color: var(--text-light);
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--canvas-dark);
+  color: var(--text-light);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(189, 18, 37, 0.88);
+  color: #F5F4F0;
+}
+
+/* Enforce strict tabular numerals for counters, coordinates & codes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Subtle diplomatic film-grain texture overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Architectural hairline rules */
+.hairline-dark {
+  border-color: var(--hairline-dark);
+}
+
+.hairline-light {
+  border-color: var(--hairline-light);
+}
+
+/* Desktop custom cursor hiding when active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(189, 18, 37, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BD1225;
+}
+
+/* Marquee GPU animation */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+  }
+}

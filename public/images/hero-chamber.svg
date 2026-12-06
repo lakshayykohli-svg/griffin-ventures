@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.94  0 0 0 0 0.92  0 0 0 0.065 0" in="noise" result="coloredNoise"/>
+    <feComposite operator="in" in2="SourceGraphic"/>
+  </filter>
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="24" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+    <radialGradient id="crimsonBeam" cx="50%" cy="22%" r="65%">
+      <stop offset="0%" stop-color="#E01E37" stop-opacity="0.42"/>
+      <stop offset="40%" stop-color="#BD1225" stop-opacity="0.22"/>
+      <stop offset="75%" stop-color="#4A040E" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldCore" cx="50%" cy="56%" r="35%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#C9B38C" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09090B" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#09090B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BD1225" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#BD1225" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#09090B"/>
+  <rect width="1600" height="1000" fill="url(#crimsonBeam)"/>
+  <rect width="1600" height="1000" fill="url(#goldCore)"/>
+
+  <!-- Coffered Dome & Light Shafts -->
+  <polygon points="620,0 980,0 1320,900 280,900" fill="url(#shaft)"/>
+  <polygon points="730,0 870,0 1040,950 560,950" fill="url(#shaft)" opacity="0.6"/>
+
+  <!-- Architectural Columns -->
+  <g stroke="#C9B38C" stroke-opacity="0.09" stroke-width="1">
+    <line x1="220" y1="0" x2="220" y2="900"/>
+    <line x1="360" y1="0" x2="360" y2="900"/>
+    <line x1="1240" y1="0" x2="1240" y2="900"/>
+    <line x1="1380" y1="0" x2="1380" y2="900"/>
+    <path d="M 160 120 Q 800 -60 1440 120" fill="none"/>
+    <path d="M 240 220 Q 800 40 1360 220" fill="none"/>
+  </g>
+
+  <!-- UN Meridian Crest Wireframe in Background -->
+  <g transform="translate(800 420)" stroke="#D4AF37" stroke-opacity="0.14" stroke-width="1">
+    <circle r="290"/>
+    <circle r="220" stroke-dasharray="4 6"/>
+    <circle r="150"/>
+    <ellipse rx="290" ry="110"/>
+    <ellipse rx="110" ry="290"/>
+    <line x1="-340" y1="0" x2="340" y2="0"/>
+    <line x1="0" y1="-340" x2="0" y2="340"/>
+  </g>
+
+  <!-- Tiered Amphitheater Delegate Rows -->
+  <g fill="none">
+    <path d="M 120 790 Q 800 620 1480 790" stroke="#BD1225" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M 180 845 Q 800 685 1420 845" stroke="#C9B38C" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M 260 905 Q 800 755 1340 905" stroke="#F5F4F0" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M 350 965 Q 800 830 1250 965" stroke="#C9B38C" stroke-opacity="0.14" stroke-width="1"/>
+  </g>
+
+  <!-- Podium & Gavel Silhouette at Focal Axis -->
+  <g transform="translate(800 680)">
+    <rect x="-36" y="-12" width="72" height="120" rx="4" fill="#121216" stroke="#C9B38C" stroke-opacity="0.35"/>
+    <line x1="-22" y1="16" x2="22" y2="16" stroke="#BD1225" stroke-width="2"/>
+    <circle cx="0" cy="-26" r="14" fill="#121216" stroke="#D4AF37" stroke-opacity="0.5"/>
+  </g>
+
+  <rect width="1600" height="1000" fill="url(#floorFade)"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.7"/>
+</svg>
