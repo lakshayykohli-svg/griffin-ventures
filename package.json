@@ -5,39 +5,29 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/prebuild-images.mjs && node scripts/build-india-map.mjs && node scripts/seed-report.mjs --warn",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src",
-    "seed:report": "node scripts/seed-report.mjs",
-    "audit:content": "node scripts/seed-report.mjs"
+    "lint": "eslint src"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.2.8",
-    "@fontsource/newsreader": "^5.2.5",
-    "@fontsource/schibsted-grotesk": "^5.2.5",
-    "d3-geo": "^3.1.2",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
     "framer-motion": "^12.23.0",
     "gsap": "^3.13.0",
     "lenis": "^1.3.11",
     "lucide-react": "^0.540.0",
     "next": "^15.5.4",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
-    "@types/d3-geo": "^3.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "@types/topojson-client": "^3.1.5",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.5.4",
-    "playwright": "^1.56.1",
-    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.0"
   }

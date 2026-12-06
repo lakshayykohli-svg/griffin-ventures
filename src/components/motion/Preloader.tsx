@@ -1,131 +1,107 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { GriffinCrest } from "@/components/ui/GriffinCrest";
 
-const SESSION_KEY = "gv_preloader_seen";
-
-export function Preloader({ onComplete }: { onComplete?: () => void }) {
-  const [visible, setVisible] = useState(false);
-  const [splitting, setSplitting] = useState(false);
+export function Preloader() {
+  const [visible, setVisible] = useState(true);
+  const [splitReady, setSplitReady] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
-
-    if (reduced || alreadySeen) {
-      onComplete?.();
+    if (reduced) {
+      setVisible(false);
       return;
     }
 
-    setVisible(true);
     const start = performance.now();
-    const duration = 780;
+    const duration = 920; // Fast intentional ~0.92s counter + 0.3s split reveal
+
     let rafId = 0;
-
-    const finish = () => {
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-      setSplitting(true);
-      onComplete?.();
-      window.setTimeout(() => {
-        setVisible(false);
-      }, 360);
-    };
-
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      // Ease out cubic
       const eased = 1 - Math.pow(1 - t, 3);
       setProgress(Math.round(eased * 100));
 
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        finish();
+        setSplitReady(true);
+        window.setTimeout(() => setVisible(false), 580);
       }
     };
 
     rafId = requestAnimationFrame(tick);
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        cancelAnimationFrame(rafId);
-        setProgress(100);
-        finish();
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [onComplete]);
-
-  const handleSkip = () => {
-    window.sessionStorage.setItem(SESSION_KEY, "1");
-    setSplitting(true);
-    onComplete?.();
-    window.setTimeout(() => setVisible(false), 300);
-  };
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   if (!visible) return null;
 
   return (
-    <div
-      onClick={handleSkip}
-      role="status"
-      aria-label="Loading Griffin Ventures"
-      className="fixed inset-0 z-[9990] flex cursor-pointer flex-col overflow-hidden"
-    >
-      {/* Top Curtain Half */}
-      <motion.div
-        initial={{ y: 0 }}
-        animate={{ y: splitting ? "-102%" : 0 }}
-        transition={{ duration: 0.36, ease: [0.65, 0, 0.35, 1] }}
-        className="flex-1 border-b border-[rgba(242,237,234,0.14)] bg-[#3B0A15]"
-      />
-
-      {/* Bottom Curtain Half */}
-      <motion.div
-        initial={{ y: 0 }}
-        animate={{ y: splitting ? "102%" : 0 }}
-        transition={{ duration: 0.36, ease: [0.65, 0, 0.35, 1] }}
-        className="flex-1 bg-[#3B0A15]"
-      />
-
-      {/* Crest, Progress Rule, and Newsreader Counter */}
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{ opacity: splitting ? 0 : 1 }}
-        transition={{ duration: 0.18 }}
-        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6"
+    <AnimatePresence>
+      <div
+        className="pointer-events-none fixed inset-0 z-[9990] flex flex-col overflow-hidden"
+        aria-hidden="true"
       >
-        <GriffinCrest size={64} />
+        {/* Top Curtain Half */}
+        <motion.div
+          initial={{ y: 0 }}
+          animate={{ y: splitReady ? "-102%" : 0 }}
+          transition={{ duration: 0.62, ease: [0.77, 0, 0.175, 1] }}
+          className="relative flex-1 bg-[#09090B] border-b border-[rgba(189,18,37,0.55)]"
+        >
+          <div className="grain-overlay absolute inset-0 opacity-60" />
+        </motion.div>
 
-        <div className="mt-6 w-48">
-          <div className="mb-2 flex items-baseline justify-between">
-            <span className="font-sans text-[13px] text-[#B9A9AC]">
-              Griffin Ventures
-            </span>
-            <span className="font-display text-2xl text-[#F2EDEA]">
-              {String(progress).padStart(2, "0")}%
-            </span>
-          </div>
-          <div className="h-px w-full bg-[rgba(242,237,234,0.18)]">
-            <div
-              className="h-full bg-[#BD1225] transition-all duration-75"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </div>
+        {/* Bottom Curtain Half */}
+        <motion.div
+          initial={{ y: 0 }}
+          animate={{ y: splitReady ? "102%" : 0 }}
+          transition={{ duration: 0.62, ease: [0.77, 0, 0.175, 1] }}
+          className="relative flex-1 bg-[#09090B] border-t border-[rgba(212,175,55,0.28)]"
+        >
+          <div className="grain-overlay absolute inset-0 opacity-60" />
+        </motion.div>
 
-        <span className="mt-4 font-sans text-[12px] text-[#B9A9AC]">
-          Click anywhere to skip
-        </span>
-      </motion.div>
-    </div>
+        {/* Center Crest, Hairline Progress & Counter */}
+        <motion.div
+          initial={{ opacity: 1, scale: 1 }}
+          animate={{
+            opacity: splitReady ? 0 : 1,
+            scale: splitReady ? 0.94 : 1,
+          }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="absolute inset-0 flex flex-col items-center justify-center px-6"
+        >
+          <div className="relative mb-5">
+            <div className="absolute -inset-4 rounded-full bg-[radial-gradient(circle,rgba(189,18,37,0.38)_0%,transparent_70%)] blur-xl" />
+            <GriffinCrest size={76} showTextRing />
+          </div>
+
+          <p className="mb-4 font-display text-xl tracking-[0.22em] text-[#F5F4F0] uppercase sm:text-2xl">
+            Griffin Ventures
+          </p>
+
+          <div className="w-48 sm:w-56">
+            <div className="mb-2 flex items-center justify-between font-mono text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase">
+              <span>New Delhi</span>
+              <span className="tabular-nums text-[#F5F4F0]">
+                {String(progress).padStart(2, "0")}%
+              </span>
+            </div>
+            <div className="h-[1px] w-full overflow-hidden bg-white/10">
+              <div
+                className="h-full bg-gradient-to-r from-[#5C0305] via-[#BD1225] to-[#D4AF37] transition-all duration-75"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
   );
 }

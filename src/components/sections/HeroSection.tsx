@@ -1,158 +1,200 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import type { Conference, HeroContent } from "@/types/cms";
-import { ImageSlot } from "@/components/ui/ImageSlot";
-import { PrimaryButton, SecondaryLink } from "@/components/ui/Button";
+import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
+import type { HeroContent } from "@/types/cms";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
-import { getConferenceStatus } from "@/lib/dates";
 
 interface HeroSectionProps {
   content: HeroContent;
-  conferences: Conference[];
-  onSchoolDoorClick: () => void;
+  onPartnerClick: () => void;
 }
 
-export function HeroSection({
-  content,
-  conferences,
-  onSchoolDoorClick,
-}: HeroSectionProps) {
+export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollTo } = useSmoothScroll();
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 38 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  // Parallax capped cleanly at 8% translate per Section 7
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.25]);
 
-  const nextOpenConference = conferences.find(
-    (c) =>
-      c.registrationOpen &&
-      getConferenceStatus(c.startDate, c.endDate) === "upcoming"
-  );
+  const handlePointerMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setGlowPos({ x, y });
+  };
 
   return (
     <section
       id="hero"
       ref={sectionRef}
-      data-surface="dark"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#3B0A15] text-[#F2EDEA]"
+      onMouseMove={handlePointerMove}
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#09090B] px-5 pb-8 pt-28 text-[#F5F4F0] sm:px-10 sm:pb-12 sm:pt-32"
     >
-      {/* Full-bleed Committee Photograph / ImageSlot with 1.06 -> 1 settle & 8% max scroll parallax */}
+      {/* Parallax Architectural Chamber Backdrop */}
       <motion.div
-        style={{ y: photoY }}
-        initial={{ scale: 1.06 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-0 z-0"
+        style={{ y: bgY }}
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
       >
-        <ImageSlot
-          media={content.media}
+        <Image
+          src={content.backgroundImage}
+          alt=""
+          fill
           priority
-          cursorLabel="View"
-          showCaptionOverlay={false}
-          className="h-full w-full"
+          className="object-cover object-center opacity-85"
         />
       </motion.div>
 
-      {/* Legibility wine scrim over left 60% */}
+      {/* Interactive Crimson Diplomatic Ambient Light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10"
+        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-500"
         style={{
-          background:
-            "linear-gradient(90deg, rgba(59, 10, 21, 0.94) 0%, rgba(59, 10, 21, 0.78) 48%, rgba(59, 10, 21, 0.25) 100%)",
+          background: `radial-gradient(640px circle at ${glowPos.x}% ${glowPos.y}%, rgba(189, 18, 37, 0.28), rgba(74, 4, 14, 0.14) 42%, transparent 72%)`,
         }}
       />
 
-      {/* Spacer for fixed top bar */}
-      <div className="h-20 sm:h-24" aria-hidden="true" />
+      {/* Film Grain & Top/Bottom Vignettes */}
+      <div className="grain-overlay pointer-events-none absolute inset-0 z-0 opacity-75" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#09090B]/70 via-transparent to-[#09090B]"
+      />
 
-      {/* Foreground Orchestrated Sequence (~900ms) */}
-      <div className="relative z-20 mx-auto my-auto w-full max-w-[1320px] px-5 py-10 sm:px-8 sm:py-12">
-        {/* Functional Status Pill — rendered only when an upcoming conference is open */}
-        {nextOpenConference && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-7 inline-block"
-          >
-            <a
-              href="#conferences"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo("#conferences");
-              }}
-              className="inline-block border-b border-[rgba(242,237,234,0.45)] pb-1 font-sans text-[13px] font-medium text-[#F2EDEA] transition-[border-bottom-width] duration-200 hover:border-b-2"
+      {/* Top Centered Live Circuit Pill */}
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 mx-auto flex w-full max-w-6xl justify-center sm:justify-start"
+      >
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/30 bg-[#121216]/80 px-4 py-1.5 backdrop-blur-md">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E01E37] opacity-80" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#BD1225]" />
+          </span>
+          <span className="font-mono text-[10px] tracking-[0.22em] text-[#F5F4F0] uppercase sm:text-[11px]">
+            {content.liveBadge}
+          </span>
+        </div>
+      </motion.div>
+
+      {/* Monumental Split-Line Editorial Centerpiece */}
+      <motion.div
+        style={{ opacity: contentOpacity }}
+        className="relative z-10 mx-auto my-auto w-full max-w-6xl py-10 sm:py-12"
+      >
+        <div className="max-w-5xl">
+          <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.35rem)] font-medium leading-[0.94] tracking-[-0.025em] text-[#F5F4F0]">
+            <motion.span
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.9, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
+              className="block"
             >
-              Registrations open: {nextOpenConference.code} ({nextOpenConference.city})
-            </a>
+              {content.headlineLine1}{" "}
+              <span className="italic font-normal text-[#E01E37]">
+                {content.headlineEmphasis1}
+              </span>
+            </motion.span>
+            <motion.span
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.9, delay: 1.12, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-1 block"
+            >
+              {content.headlineLine2}{" "}
+              <span className="italic font-normal text-[#D4AF37]">
+                {content.headlineEmphasis2}
+              </span>
+            </motion.span>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 max-w-2xl text-sm leading-relaxed text-[#F5F4F0]/78 sm:mt-8 sm:text-lg"
+          >
+            {content.subheadline}
+          </motion.p>
+
+          {/* Dual Magnetic Pill CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 1.35, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10"
+          >
+            <MagneticButton
+              variant="crimson"
+              cursorLabel="EXPLORE"
+              onClick={() => scrollTo("#conferences")}
+              className="px-7 py-3.5 text-sm font-semibold"
+            >
+              <span>{content.primaryCta}</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </MagneticButton>
+
+            <MagneticButton
+              variant="ghost-dark"
+              cursorLabel="PARTNER"
+              onClick={onPartnerClick}
+              className="px-7 py-3.5 text-sm font-medium"
+            >
+              <Sparkles className="h-4 w-4 text-[#D4AF37]" />
+              <span>{content.secondaryCta}</span>
+            </MagneticButton>
           </motion.div>
-        )}
+        </div>
+      </motion.div>
 
-        {/* Headline masked clip-path reveal */}
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={{ y: "100%", clipPath: "inset(0 0 100% 0)" }}
-            animate={{ y: "0%", clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(3.5rem,10vw,9.5rem)] font-medium leading-[0.95] text-[#F2EDEA]"
-          >
-            {content.headline}
-          </motion.h1>
+      {/* Bottom Diplomatic Benchmark Strip & Scroll Cue */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, delay: 1.45 }}
+        className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-end"
+      >
+        <div className="flex items-center gap-4">
+          <div className="h-8 w-[2px] bg-gradient-to-b from-[#BD1225] to-[#D4AF37]" />
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#C9B38C] uppercase">
+              {content.editionHighlight.label}
+            </p>
+            <p className="mt-0.5 text-sm font-medium text-[#F5F4F0]">
+              <span className="font-semibold text-[#F5F4F0]">
+                {content.editionHighlight.metric}
+              </span>
+              <span className="mx-2 text-white/30">•</span>
+              <span className="text-[#8C8C94]">{content.editionHighlight.subtext}</span>
+            </p>
+          </div>
         </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="font-editorial-body mt-7 max-w-[56ch] text-[#F2EDEA]"
+        <button
+          type="button"
+          onClick={() => scrollTo("#marquee")}
+          data-cursor="SCROLL"
+          className="group inline-flex items-center gap-3 self-end font-mono text-[10px] tracking-[0.22em] text-[#8C8C94] uppercase transition-colors hover:text-[#F5F4F0]"
         >
-          {content.subheadline}
-        </motion.p>
-
-        {/* Two-Door Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-9 flex flex-wrap items-center gap-7"
-        >
-          <PrimaryButton surface="wine" onClick={() => scrollTo("#conferences")}>
-            {content.primaryCtaLabel}
-          </PrimaryButton>
-
-          <SecondaryLink surface="wine" onClick={onSchoolDoorClick}>
-            {content.secondaryCtaLabel}
-          </SecondaryLink>
-        </motion.div>
-      </div>
-
-      {/* Bottom Caption & 1px Scroll Cue */}
-      <div className="relative z-20 mx-auto w-full max-w-[1320px] px-5 pb-8 sm:px-8 sm:pb-10">
-        <div className="flex items-end justify-between border-t border-[rgba(242,237,234,0.14)] pt-4">
-          <p className="font-sans text-[13px] text-[#B9A9AC]">
-            {content.media.src
-              ? content.media.alt
-              : `Photo slot: ${content.media.shotDescription}`}
-          </p>
-
-          <button
-            type="button"
-            aria-label="Scroll to partner strip"
-            onClick={() => scrollTo("#partners")}
-            className="flex h-10 w-6 shrink-0 items-start justify-center pt-1"
-          >
-            <span className="animate-scroll-cue block h-8 w-px bg-[#F2EDEA]" />
-          </button>
-        </div>
-      </div>
+          <span>{content.scrollCueLabel}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:border-[#BD1225] group-hover:bg-[#BD1225]/20">
+            <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#D4AF37]" />
+          </span>
+        </button>
+      </motion.div>
     </section>
   );
 }

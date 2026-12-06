@@ -3,69 +3,80 @@
 import React, { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-/**
- * Fine-pointer desktop cursor:
- * 6px ink dot + 36px spring ring.
- * Expands into a 72px crimson disc with a one-word Schibsted Grotesk label
- * ONLY over media, placards, and drag areas (`[data-cursor]`).
- */
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [label, setLabel] = useState("");
+  const [cursorLabel, setCursorLabel] = useState<string>("");
+  const [isHoveringInteractive, setIsHoveringInteractive] = useState(false);
 
-  const mx = useMotionValue(-100);
-  const my = useMotionValue(-100);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
-  const dotX = useSpring(mx, { stiffness: 950, damping: 42, mass: 0.2 });
-  const dotY = useSpring(my, { stiffness: 950, damping: 42, mass: 0.2 });
+  // Inner dot follows nearly instantaneously
+  const dotX = useSpring(mouseX, { stiffness: 900, damping: 42, mass: 0.25 });
+  const dotY = useSpring(mouseY, { stiffness: 900, damping: 42, mass: 0.25 });
 
-  const ringX = useSpring(mx, { stiffness: 240, damping: 26, mass: 0.55 });
-  const ringY = useSpring(my, { stiffness: 240, damping: 26, mass: 0.55 });
+  // Outer ring trails with fluid editorial lag
+  const ringX = useSpring(mouseX, { stiffness: 220, damping: 24, mass: 0.55 });
+  const ringY = useSpring(mouseY, { stiffness: 220, damping: 24, mass: 0.55 });
 
   useEffect(() => {
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!fine.matches || reduced.matches) {
+    if (!finePointer.matches || reduced.matches) {
       return;
     }
 
     setEnabled(true);
-    document.body.classList.add("gv-cursor-on");
+    document.body.classList.add("custom-cursor-active");
 
-    const onMove = (e: MouseEvent) => {
-      mx.set(e.clientX);
-      my.set(e.clientY);
+    const onMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
       if (!visible) setVisible(true);
 
       const target = e.target as HTMLElement | null;
-      const cursorTarget = target?.closest("[data-cursor]") as HTMLElement | null;
-      setLabel(cursorTarget?.getAttribute("data-cursor") ?? "");
+      if (!target) return;
+
+      const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
+      const interactiveEl = target.closest("a, button, [role='button'], input, select, textarea");
+
+      if (cursorTarget) {
+        const label = cursorTarget.getAttribute("data-cursor") || "";
+        setCursorLabel(label);
+        setIsHoveringInteractive(true);
+      } else if (interactiveEl) {
+        setCursorLabel("");
+        setIsHoveringInteractive(true);
+      } else {
+        setCursorLabel("");
+        setIsHoveringInteractive(false);
+      }
     };
 
-    const onLeave = () => setVisible(false);
-    const onEnter = () => setVisible(true);
+    const onMouseLeave = () => setVisible(false);
+    const onMouseEnter = () => setVisible(true);
 
-    window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
-    document.addEventListener("mouseenter", onEnter);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("mouseenter", onMouseEnter);
 
     return () => {
-      document.body.classList.remove("gv-cursor-on");
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
-      document.removeEventListener("mouseenter", onEnter);
+      document.body.classList.remove("custom-cursor-active");
+      window.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("mouseenter", onMouseEnter);
     };
-  }, [mx, my, visible]);
+  }, [mouseX, mouseY, visible]);
 
   if (!enabled || !visible) return null;
 
-  const isDisc = label.length > 0;
+  const showPill = cursorLabel.length > 0;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999]" aria-hidden="true">
-      {/* 36px Spring Ring -> 72px Crimson Label Disc over media/placards/drag areas */}
+      {/* Outer Spring-Lagged Ring / Frosted Crimson Label Pill */}
       <motion.div
         style={{
           x: ringX,
@@ -74,23 +85,33 @@ export function CustomCursor() {
           translateY: "-50%",
         }}
         animate={{
-          width: isDisc ? 72 : 36,
-          height: isDisc ? 72 : 36,
-          backgroundColor: isDisc ? "#BD1225" : "transparent",
-          borderColor: isDisc ? "#BD1225" : "rgba(28, 18, 20, 0.45)",
+          width: showPill ? "auto" : isHoveringInteractive ? 46 : 34,
+          height: showPill ? 34 : isHoveringInteractive ? 46 : 34,
+          paddingLeft: showPill ? 14 : 0,
+          paddingRight: showPill ? 14 : 0,
+          backgroundColor: showPill
+            ? "rgba(189, 18, 37, 0.92)"
+            : isHoveringInteractive
+              ? "rgba(189, 18, 37, 0.14)"
+              : "rgba(9, 9, 11, 0.04)",
+          borderColor: showPill
+            ? "rgba(212, 175, 55, 0.55)"
+            : isHoveringInteractive
+              ? "rgba(189, 18, 37, 0.85)"
+              : "rgba(201, 179, 140, 0.45)",
         }}
-        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed left-0 top-0 flex items-center justify-center rounded-full border"
+        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed left-0 top-0 flex items-center justify-center rounded-full border backdrop-blur-md shadow-[0_8px_28px_rgba(189,18,37,0.28)]"
       >
-        {isDisc && (
-          <span className="font-sans text-[13px] font-medium text-[#F2EDEA]">
-            {label}
+        {showPill && (
+          <span className="whitespace-nowrap font-mono text-[10px] font-semibold tracking-[0.2em] text-[#F5F4F0] uppercase">
+            {cursorLabel}
           </span>
         )}
       </motion.div>
 
-      {/* 6px Ink Dot */}
-      {!isDisc && (
+      {/* Crisp Inner Precision Dot */}
+      {!showPill && (
         <motion.div
           style={{
             x: dotX,
@@ -98,7 +119,12 @@ export function CustomCursor() {
             translateX: "-50%",
             translateY: "-50%",
           }}
-          className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#1C1214] ring-1 ring-[#F2EDEA]/70"
+          animate={{
+            scale: isHoveringInteractive ? 0.6 : 1,
+            backgroundColor: isHoveringInteractive ? "#D4AF37" : "#BD1225",
+          }}
+          transition={{ duration: 0.15 }}
+          className="fixed left-0 top-0 h-2 w-2 rounded-full shadow-[0_0_10px_rgba(189,18,37,0.75)]"
         />
       )}
     </div>

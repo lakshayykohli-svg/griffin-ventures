@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, Phone, Shield } from "lucide-react";
 import type { SiteSettings } from "@/types/cms";
 import { GriffinCrest } from "@/components/ui/GriffinCrest";
-import { ImageSlot } from "@/components/ui/ImageSlot";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 
 interface FooterProps {
@@ -14,47 +16,56 @@ export function Footer({ settings }: FooterProps) {
   const { scrollTo } = useSmoothScroll();
 
   return (
-    <footer
-      data-surface="dark"
-      className="border-t border-[rgba(242,237,234,0.14)] bg-[#3B0A15] pt-16 text-[#F2EDEA]"
-    >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 border-b border-[rgba(242,237,234,0.14)] pb-14 lg:grid-cols-12">
-          {/* Contact & Registration */}
-          <div className="space-y-4 lg:col-span-4">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#09090B] pt-20 text-[#F5F4F0]">
+      <div className="grain-overlay pointer-events-none absolute inset-0 opacity-45" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-10">
+        {/* Top Architectural Grid */}
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 lg:grid-cols-12">
+          {/* Brand Summary & Contact */}
+          <div className="space-y-5 lg:col-span-4">
             <div className="flex items-center gap-3">
-              <GriffinCrest size={38} />
+              <GriffinCrest size={48} showTextRing />
               <div>
-                <p className="font-sans text-[15px] font-semibold text-[#F2EDEA]">
+                <p className="font-display text-2xl font-semibold tracking-wider uppercase">
                   {settings.brandName}
                 </p>
-                <p className="font-sans text-[13px] text-[#B9A9AC]">
-                  {settings.tagline}
+                <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase">
+                  &ldquo;{settings.tagline}&rdquo;
                 </p>
               </div>
             </div>
 
-            <p className="max-w-sm font-sans text-[14px] leading-relaxed text-[#B9A9AC]">
-              {settings.registrationText}. {settings.headquarters}.
+            <p className="text-xs leading-relaxed text-[#8C8C94]">
+              {settings.registrationLabel}. Youth-led diplomatic summits, turnkey institutional school MUNs, and leadership conferences across India since {settings.sinceYear}.
             </p>
 
-            <p className="font-sans text-[15px]">
+            <div className="space-y-2.5 text-xs text-[#F5F4F0]/80">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#BD1225]" />
+                <span>{settings.headquarters}</span>
+              </p>
               <a
                 href={`mailto:${settings.email}`}
-                className="border-b border-current pb-0.5 hover:border-b-2"
+                className="flex items-center gap-2.5 transition-colors hover:text-[#D4AF37]"
               >
-                {settings.email}
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#BD1225]" />
+                <span>{settings.email}</span>
               </a>
-            </p>
+              <p className="flex items-center gap-2.5 font-mono text-[11px]">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#BD1225]" />
+                <span>{settings.phone}</span>
+              </p>
+            </div>
           </div>
 
-          {/* Quick Links & Socials */}
-          <div className="grid grid-cols-2 gap-8 lg:col-span-3">
+          {/* Quick Directory */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-3">
             <div>
-              <p className="mb-3 font-sans text-[13px] font-medium text-[#B9A9AC]">
-                Sections
+              <p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-[#C9B38C] uppercase">
+                Circuit Map
               </p>
-              <ul className="space-y-2 font-sans text-[15px]">
+              <ul className="space-y-2.5 text-sm text-[#F5F4F0]/75">
                 {settings.navLinks.map((link) => (
                   <li key={link.href}>
                     <a
@@ -63,7 +74,7 @@ export function Footer({ settings }: FooterProps) {
                         e.preventDefault();
                         scrollTo(link.href);
                       }}
-                      className="border-b border-transparent pb-0.5 transition-colors hover:border-current"
+                      className="transition-colors hover:text-[#BD1225]"
                     >
                       {link.label}
                     </a>
@@ -73,18 +84,19 @@ export function Footer({ settings }: FooterProps) {
             </div>
 
             <div>
-              <p className="mb-3 font-sans text-[13px] font-medium text-[#B9A9AC]">
-                Follow
+              <p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-[#C9B38C] uppercase">
+                Connect
               </p>
-              <ul className="space-y-2 font-sans text-[15px]">
+              <ul className="space-y-2.5 text-sm text-[#F5F4F0]/75">
                 <li>
                   <a
                     href={settings.instagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-b border-transparent pb-0.5 hover:border-current"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#D4AF37]"
                   >
-                    Instagram
+                    <Instagram className="h-3.5 w-3.5" />
+                    <span>Instagram</span>
                   </a>
                 </li>
                 <li>
@@ -92,9 +104,10 @@ export function Footer({ settings }: FooterProps) {
                     href={settings.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-b border-transparent pb-0.5 hover:border-current"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#D4AF37]"
                   >
-                    LinkedIn
+                    <Linkedin className="h-3.5 w-3.5" />
+                    <span>LinkedIn</span>
                   </a>
                 </li>
                 <li>
@@ -102,49 +115,58 @@ export function Footer({ settings }: FooterProps) {
                     href={settings.linktreeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-b border-transparent pb-0.5 hover:border-current"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#D4AF37]"
                   >
-                    Linktree
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <span>Official Linktree</span>
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* 4-Tile Instagram Grid */}
+          {/* Instagram Live-Grid Showcase (@griffin.ventures) */}
           <div className="lg:col-span-5">
-            <div className="mb-3 flex items-baseline justify-between">
-              <p className="font-sans text-[13px] font-medium text-[#B9A9AC]">
-                {settings.instagramHandle}
-              </p>
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Instagram className="h-4 w-4 text-[#BD1225]" />
+                <span className="font-mono text-[11px] tracking-[0.18em] text-[#F5F4F0] uppercase">
+                  {settings.instagramHandle}
+                </span>
+              </div>
               <a
                 href={settings.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="border-b border-current pb-0.5 font-sans text-[13px] hover:border-b-2"
+                className="font-mono text-[10px] tracking-[0.16em] text-[#D4AF37] uppercase hover:underline"
               >
-                Open Instagram
+                Follow Feed →
               </a>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {settings.instagramTiles.map((tile) => (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
+              {settings.instagramPreviewTiles.map((tile) => (
                 <a
                   key={tile.id}
-                  href={tile.href}
+                  href={settings.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  data-cursor="Open"
-                  className="group relative aspect-square overflow-hidden rounded-[2px] border border-[rgba(242,237,234,0.14)]"
+                  data-cursor="INSTAGRAM"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#121216]"
                 >
-                  <ImageSlot
-                    media={tile.media}
-                    showCaptionOverlay={false}
-                    className="h-full w-full"
+                  <Image
+                    src={tile.imageUrl}
+                    alt={tile.caption}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-x-0 bottom-0 border-t border-[rgba(242,237,234,0.14)] bg-[#3B0A15]/95 p-2">
-                    <p className="font-sans text-[12px] font-medium text-[#F2EDEA]">
-                      {tile.edition}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3">
+                    <p className="font-mono text-[9px] tracking-[0.14em] text-[#D4AF37] uppercase">
+                      {tile.editionTag}
+                    </p>
+                    <p className="line-clamp-1 text-[11px] font-medium text-[#F5F4F0]">
+                      {tile.caption}
                     </p>
                   </div>
                 </a>
@@ -153,34 +175,32 @@ export function Footer({ settings }: FooterProps) {
           </div>
         </div>
 
-        {/* Copyright (Admin hidden until Phase 2) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 py-6 font-sans text-[13px] text-[#B9A9AC]">
+        {/* Legal Strip & Phase 2 Reserved CMS Portal Link */}
+        <div className="flex flex-col items-start justify-between gap-4 py-6 font-mono text-[10px] tracking-[0.16em] text-[#8C8C94] uppercase sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {settings.brandName}. Since {settings.foundedYear}.
+            © {new Date().getFullYear()} Griffin Ventures • Delivering What We Promise Since &apos;23
           </p>
-          <p>{settings.headquarters}</p>
+          <div className="flex items-center gap-5">
+            <span>{settings.ratingLabel}</span>
+            <Link
+              href={settings.adminPortalRoute}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[#C9B38C] transition-colors hover:border-[#BD1225] hover:text-[#F5F4F0]"
+            >
+              <Shield className="h-3 w-3 text-[#BD1225]" />
+              <span>CMS Portal (Phase 2)</span>
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Edge-to-Edge Measured Wordmark via SVG textLength */}
-      <div className="group w-full overflow-hidden border-t border-[rgba(242,237,234,0.14)] px-3 pb-4 pt-6 sm:px-8">
-        <svg
-          viewBox="0 0 1320 148"
-          className="w-full"
-          role="img"
-          aria-label="Griffin Ventures"
+      {/* Edge-to-Edge Monumental Brand Typography */}
+      <div className="relative z-10 w-full overflow-hidden border-t border-white/[0.06] pt-4 pb-2">
+        <p
+          aria-hidden="true"
+          className="select-none whitespace-nowrap text-center font-display text-[clamp(2.05rem,9.8vw,12.2rem)] font-semibold leading-[0.84] tracking-[-0.03em] text-transparent bg-clip-text bg-gradient-to-b from-[#F5F4F0]/22 via-[#BD1225]/35 to-[#09090B] transition-all duration-700 hover:from-[#F5F4F0]/45 hover:via-[#E01E37]/60"
         >
-          <text
-            x="0"
-            y="120"
-            textLength="1320"
-            lengthAdjust="spacingAndGlyphs"
-            className="font-display font-medium fill-[#F2EDEA] opacity-30 transition-opacity duration-700 group-hover:opacity-75"
-            style={{ fontSize: "128px", letterSpacing: "-0.02em" }}
-          >
-            GRIFFIN VENTURES
-          </text>
-        </svg>
+          GRIFFIN VENTURES
+        </p>
       </div>
     </footer>
   );

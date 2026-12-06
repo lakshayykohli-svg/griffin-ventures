@@ -1,11 +1,10 @@
 import React from "react";
-import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getConference, getConferences } from "@/lib/cmsService";
-import { getConferenceStatus } from "@/lib/dates";
-import { ImageSlot } from "@/components/ui/ImageSlot";
-import { PrimaryButton, SecondaryLink } from "@/components/ui/Button";
+import { ArrowLeft, Award, Calendar, MapPin, ShieldCheck, Users } from "lucide-react";
+import { getConferenceBySlug, getConferences } from "@/lib/cmsService";
+import { GriffinCrest } from "@/components/ui/GriffinCrest";
 
 export const dynamicParams = false;
 
@@ -14,196 +13,152 @@ export async function generateStaticParams() {
   return conferences.map((conf) => ({ slug: conf.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const conference = await getConference(slug);
-  if (!conference) {
-    return { title: "Conference | Griffin Ventures" };
-  }
-  return {
-    title: `${conference.name}, ${conference.edition} | Griffin Ventures`,
-    description: conference.summary,
-    openGraph: {
-      title: `${conference.name}, ${conference.edition}`,
-      description: conference.summary,
-      type: "website",
-    },
-  };
-}
-
 export default async function ConferenceDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const conference = await getConference(slug);
+  const conference = await getConferenceBySlug(slug);
 
   if (!conference) {
     notFound();
   }
 
-  const computedStatus = getConferenceStatus(conference.startDate, conference.endDate);
-
-  const eventJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: `${conference.name}, ${conference.edition}`,
-    startDate: conference.startDate,
-    endDate: conference.endDate,
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
-    location: {
-      "@type": "Place",
-      name: conference.venue,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: conference.city,
-        addressCountry: "IN",
-      },
-    },
-    organizer: {
-      "@type": "Organization",
-      name: "Griffin Ventures",
-      url: "https://lakshayykohli-svg.github.io/griffin-ventures/",
-    },
-    description: conference.summary,
-  };
-
   return (
-    <div className="min-h-screen bg-[#F2EDEA] text-[#1C1214]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
-      />
-
-      <header className="border-b border-[rgba(28,18,20,0.14)] px-5 py-4 sm:px-8">
-        <div className="mx-auto flex max-w-[1320px] items-center justify-between">
+    <div className="min-h-screen bg-[#09090B] text-[#F5F4F0]">
+      {/* Minimal Top Bar */}
+      <header className="border-b border-white/10 bg-[#09090B]/90 px-5 py-4 backdrop-blur-xl sm:px-10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between">
           <Link
             href="/"
-            className="border-b border-current pb-0.5 font-sans text-[15px] font-medium hover:border-b-2"
+            className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] text-[#C9B38C] uppercase transition-colors hover:text-[#F5F4F0]"
           >
-            Back to Griffin Ventures
+            <ArrowLeft className="h-4 w-4 text-[#BD1225]" />
+            <span>Back to Flagship Site</span>
           </Link>
-          <span className="font-mono text-[13px] uppercase text-[#6B5F62]">
-            {conference.code}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <GriffinCrest size={28} />
+            <span className="font-display text-base tracking-wider uppercase">
+              Griffin Ventures
+            </span>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8">
-        <p className="font-sans text-[14px] text-[#6B5F62]">
-          {conference.edition}, {conference.region} ({computedStatus})
-        </p>
-        <h1 className="font-display mt-2 text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-none">
-          {conference.name}
-        </h1>
-        <p className="font-editorial-body mt-5 max-w-[62ch] text-[#1C1214]">
-          {conference.summary}
-        </p>
-
-        <dl className="mt-8 grid grid-cols-1 gap-6 border-y border-[rgba(28,18,20,0.14)] py-6 font-sans text-[15px] sm:grid-cols-4">
-          <div>
-            <dt className="text-[13px] text-[#6B5F62]">Date</dt>
-            <dd className="mt-1 font-medium">{conference.dateDisplay}</dd>
-          </div>
-          <div>
-            <dt className="text-[13px] text-[#6B5F62]">Venue</dt>
-            <dd className="mt-1 font-medium">{conference.venue}</dd>
-          </div>
-          <div>
-            <dt className="text-[13px] text-[#6B5F62]">Scale</dt>
-            <dd className="mt-1 font-medium">{conference.delegateCount}</dd>
-          </div>
-          {conference.prizePool ? (
-            <div>
-              <dt className="text-[13px] text-[#6B5F62]">Awards</dt>
-              <dd className="mt-1 font-medium text-[#B8975A]">
-                {conference.prizePool}
-              </dd>
-            </div>
-          ) : (
-            conference.feeDisplay && (
-              <div>
-                <dt className="text-[13px] text-[#6B5F62]">Fee</dt>
-                <dd className="mt-1 font-medium">{conference.feeDisplay}</dd>
-              </div>
-            )
-          )}
-        </dl>
-
-        <div className="mt-8 flex flex-wrap items-center gap-6">
-          <PrimaryButton surface="paper" href="/#enquiry">
-            {conference.registrationOpen
-              ? `Register for ${conference.code}`
-              : "Request a proposal"}
-          </PrimaryButton>
-          {conference.brochureUrl && (
-            <SecondaryLink href={conference.brochureUrl} surface="paper">
-              Download brochure
-            </SecondaryLink>
-          )}
-        </div>
-
-        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <main className="mx-auto max-w-6xl px-5 py-14 sm:px-10 sm:py-20">
+        {/* Hero Banner */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-medium">
-              Committees ({conference.committees.length})
-            </h2>
-            <div className="mt-5 divide-y divide-[rgba(28,18,20,0.14)] border-y border-[rgba(28,18,20,0.14)]">
-              {conference.committees.map((c) => (
-                <div key={c.id} className="py-4">
-                  <div className="flex items-baseline gap-3">
-                    <span className="rounded-[2px] bg-[#E6D4D5] px-2 py-0.5 font-mono text-[12px] text-[#1C1214]">
-                      {c.code}
-                    </span>
-                    <h3 className="font-sans text-[16px] font-semibold text-[#1C1214]">
-                      {c.name}
-                    </h3>
-                  </div>
-                  <p className="mt-1.5 font-sans text-[14px] text-[#6B5F62]">
-                    {c.oneLineDescription}
-                  </p>
-                  {c.awardNote && (
-                    <p className="mt-1.5 font-sans text-[13px] font-medium text-[#B8975A]">
-                      {c.awardNote}
-                    </p>
-                  )}
-                </div>
-              ))}
+            <div className="mb-4 flex flex-wrap gap-2">
+              <span className="rounded-full border border-[#D4AF37]/40 bg-[#BD1225] px-3 py-1 font-mono text-[10px] tracking-[0.16em] uppercase">
+                {conference.edition}
+              </span>
+              <span className="rounded-full border border-white/15 bg-[#121216] px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#C9B38C] uppercase">
+                {conference.region} • {conference.status}
+              </span>
+            </div>
+
+            <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl">
+              {conference.name}
+            </h1>
+            <p className="mt-3 font-display text-2xl italic text-[#D4AF37]">
+              &ldquo;{conference.tagline}&rdquo;
+            </p>
+            <p className="mt-5 text-sm leading-relaxed text-[#8C8C94] sm:text-base">
+              {conference.summary}
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#121216] p-5 sm:grid-cols-3">
+              <div>
+                <p className="flex items-center gap-1.5 font-mono text-[10px] text-[#8C8C94] uppercase">
+                  <MapPin className="h-3.5 w-3.5 text-[#BD1225]" /> Venue
+                </p>
+                <p className="mt-1 text-sm font-medium">{conference.venue}</p>
+              </div>
+              <div>
+                <p className="flex items-center gap-1.5 font-mono text-[10px] text-[#8C8C94] uppercase">
+                  <Calendar className="h-3.5 w-3.5 text-[#BD1225]" /> Schedule
+                </p>
+                <p className="mt-1 text-sm font-medium">{conference.dateLabel}</p>
+              </div>
+              <div>
+                <p className="flex items-center gap-1.5 font-mono text-[10px] text-[#8C8C94] uppercase">
+                  <Users className="h-3.5 w-3.5 text-[#D4AF37]" /> Scale
+                </p>
+                <p className="mt-1 text-sm font-medium">
+                  {conference.delegateCount}
+                  {conference.prizePool ? ` • ${conference.prizePool}` : ""}
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="space-y-6 lg:col-span-5">
-            {conference.gallery[0] && (
-              <div className="aspect-[4/3]">
-                <ImageSlot media={conference.gallery[0]} className="h-full w-full" />
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#121216]">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src={conference.imageUrl}
+                  alt={conference.name}
+                  fill
+                  className="object-cover"
+                />
               </div>
-            )}
-
-            <div className="border border-[rgba(28,18,20,0.14)] bg-[#E6D4D5]/30 p-6">
-              <h2 className="font-display text-2xl font-medium">
-                Executive Board
-              </h2>
-              <div className="mt-4 space-y-3">
-                {conference.executiveBoard.map((eb, idx) => (
-                  <div key={idx}>
-                    <p className="font-sans text-[14px] font-semibold">
-                      {eb.role}: {eb.committee}
-                    </p>
-                    <p className="font-sans text-[14px] text-[#6B5F62]">
-                      {eb.credential}
-                    </p>
-                  </div>
-                ))}
+              <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
+                <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-[#C9B38C] uppercase">
+                  <ShieldCheck className="h-4 w-4 text-[#BD1225]" />
+                  Official Edition Dossier
+                </span>
+                <Link
+                  href="/#partner"
+                  className="rounded-full bg-[#BD1225] px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-[#F5F4F0] uppercase hover:bg-[#D9162B]"
+                >
+                  {conference.registrationCtaLabel}
+                </Link>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Committees Table */}
+        <section className="mt-16 border-t border-white/10 pt-12">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#BD1225] uppercase">
+            Chamber Matrix
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-medium">
+            Committees &amp; Agendas
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {conference.committees.map((comm) => (
+              <div
+                key={comm.id}
+                className="rounded-2xl border border-white/10 bg-[#121216] p-6"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-md bg-[#BD1225]/20 px-2.5 py-1 font-mono text-xs font-semibold text-[#E01E37]">
+                    {comm.acronym}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-[#C9B38C] uppercase">
+                    {comm.mode} • {comm.difficulty}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-display text-2xl font-medium text-[#F5F4F0]">
+                  {comm.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#8C8C94]">
+                  {comm.agenda}
+                </p>
+                {comm.awardPool && (
+                  <p className="mt-4 flex items-center gap-1.5 font-mono text-[11px] text-[#D4AF37]">
+                    <Award className="h-3.5 w-3.5" />
+                    <span>{comm.awardPool}</span>
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );

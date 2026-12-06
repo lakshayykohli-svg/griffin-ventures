@@ -9,28 +9,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F2EDEA",
-        ink: "#1C1214",
-        wine: "#3B0A15",
+        obsidian: {
+          DEFAULT: "#09090B",
+          elevated: "#121216",
+          border: "rgba(255, 255, 255, 0.08)",
+        },
+        ivory: {
+          DEFAULT: "#F7F5F0",
+          warm: "#EFECE4",
+          ink: "#111113",
+        },
         crimson: {
-          DEFAULT: "#BD1225",
-          bright: "#E3173A",
+          brand: "#BD1225",
+          deep: "#5C0305",
+          velvet: "#4A040E",
+          mid: "#7F0A1B",
+          radiant: "#E01E37",
         },
-        "rose-mist": "#E6D4D5",
-        stone: "#6B5F62",
-        chalk: {
-          DEFAULT: "#F2EDEA",
-          muted: "#B9A9AC",
+        gold: {
+          diplomatic: "#D4AF37",
+          champagne: "#C9B38C",
         },
-        brass: "#B8975A",
+        slate: {
+          muted: "#8C8C94",
+        },
       },
       fontFamily: {
-        serif: ["var(--font-serif)", "Newsreader", "Georgia", "serif"],
-        sans: ["var(--font-sans)", "Schibsted Grotesk", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Cormorant Garamond", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "JetBrains Mono", "monospace"],
       },
-      maxWidth: {
-        editorial: "1320px",
+      backgroundImage: {
+        "crimson-radial":
+          "radial-gradient(circle at center, rgba(189, 18, 37, 0.28) 0%, rgba(92, 3, 5, 0.12) 45%, transparent 72%)",
+        "velvet-sheen":
+          "linear-gradient(135deg, #4A040E 0%, #5C0305 45%, #7F0A1B 100%)",
       },
     },
   },

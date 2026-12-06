@@ -1,99 +1,89 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import React from "react";
+import { Building2, ShieldCheck } from "lucide-react";
 import type { PartnerSchool } from "@/types/cms";
 
 interface PartnerMarqueeSectionProps {
   partners: PartnerSchool[];
 }
 
-function PartnerItem({ partner }: { partner: PartnerSchool }) {
-  const inner = (
-    <div className="flex shrink-0 items-center gap-3.5 border border-[rgba(28,18,20,0.14)] bg-[#E6D4D5]/45 px-5 py-3 text-[#1C1214] grayscale transition-[filter,border-color,background-color] duration-200 hover:border-[#BD1225] hover:bg-[#F2EDEA] hover:grayscale-0 group-focus-visible:grayscale-0">
-      {partner.logoPath && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={partner.logoPath}
-          alt={`${partner.name} logo`}
-          width={32}
-          height={32}
-          className="h-8 w-8 object-contain"
-        />
-      )}
-      <div>
-        <p className="whitespace-nowrap font-sans text-[14px] font-medium leading-tight">
-          {partner.name}
-        </p>
-        <p className="whitespace-nowrap font-sans text-[12px] text-[#6B5F62]">
-          {partner.city}
+function PartnerChip({ school }: { school: PartnerSchool }) {
+  return (
+    <div
+      data-cursor="PARTNER"
+      className="group flex shrink-0 items-center gap-4 rounded-2xl border border-white/10 bg-[#09090B]/90 px-5 py-3.5 transition-all duration-300 hover:border-[#BD1225] hover:bg-[#19080B] hover:shadow-[0_12px_32px_-12px_rgba(189,18,37,0.55)]"
+    >
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] font-mono text-[11px] font-semibold tracking-wider text-[#C9B38C] transition-colors duration-300 group-hover:border-[#D4AF37]/60 group-hover:bg-[#BD1225] group-hover:text-[#F5F4F0]">
+        {school.shortCode}
+      </div>
+
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <p className="whitespace-nowrap text-sm font-semibold text-[#F5F4F0]/85 transition-colors group-hover:text-[#F5F4F0]">
+            {school.name}
+          </p>
+          {school.isFeatured && (
+            <span className="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-[#D4AF37] uppercase">
+              {school.circuit}
+            </span>
+          )}
+        </div>
+        <p className="mt-0.5 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#8C8C94] uppercase transition-colors group-hover:text-[#C9B38C]">
+          {school.city} • {school.editionsHosted}
         </p>
       </div>
     </div>
   );
-
-  if (partner.href) {
-    return (
-      <Link
-        href={partner.href}
-        className="group shrink-0 focus-visible:outline-none"
-      >
-        {inner}
-      </Link>
-    );
-  }
-
-  return inner;
 }
 
 export function PartnerMarqueeSection({ partners }: PartnerMarqueeSectionProps) {
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-
   const rowA = [...partners, ...partners];
   const rowB = [...partners.slice().reverse(), ...partners.slice().reverse()];
 
   return (
     <section
-      id="partners"
-      data-surface="paper"
-      aria-label="Partner schools and colleges"
-      className="border-y border-[rgba(28,18,20,0.14)] bg-[#F2EDEA] py-14 text-[#1C1214] sm:py-16"
+      id="marquee"
+      className="relative overflow-hidden border-y border-white/8 bg-[#121216] py-14 sm:py-16"
     >
-      <div className="mx-auto mb-8 max-w-[1320px] px-5 sm:px-8">
-        <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-tight">
-          Schools and colleges we work with
-        </h2>
+      <div className="mx-auto mb-8 flex max-w-6xl flex-col items-start justify-between gap-3 px-5 sm:flex-row sm:items-center sm:px-10">
+        <div className="flex items-center gap-2.5">
+          <Building2 className="h-4 w-4 text-[#BD1225]" />
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#C9B38C] uppercase">
+            Institutional Circuit &amp; Trusted Campuses
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#09090B]/80 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-[#8C8C94] uppercase">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
+          <span>GD Goenka Circuit • University of Delhi • Siliguri</span>
+        </div>
       </div>
 
-      {reduced ? (
-        <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-3 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
-          {partners.map((partner) => (
-            <PartnerItem key={partner.id} partner={partner} />
+      {/* Dual-Direction Infinite Marquee */}
+      <div className="marquee-track space-y-4">
+        <div className="flex w-max gap-4 animate-marquee-left">
+          {rowA.map((school, idx) => (
+            <PartnerChip key={`r1-${school.id}-${idx}`} school={school} />
           ))}
         </div>
-      ) : (
-        <div className="space-y-3 overflow-hidden">
-          <div className="marquee-row overflow-hidden">
-            <div className="animate-gv-marquee-left flex w-max gap-3">
-              {rowA.map((p, idx) => (
-                <PartnerItem key={`a-${p.id}-${idx}`} partner={p} />
-              ))}
-            </div>
-          </div>
 
-          <div className="marquee-row overflow-hidden">
-            <div className="animate-gv-marquee-right flex w-max gap-3">
-              {rowB.map((p, idx) => (
-                <PartnerItem key={`b-${p.id}-${idx}`} partner={p} />
-              ))}
-            </div>
-          </div>
+        <div className="flex w-max gap-4 animate-marquee-right">
+          {rowB.map((school, idx) => (
+            <PartnerChip key={`r2-${school.id}-${idx}`} school={school} />
+          ))}
         </div>
-      )}
+      </div>
+
+      {/* Left/Right Edge Fade Masks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#121216] to-transparent sm:w-28"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#121216] to-transparent sm:w-28"
+      />
     </section>
   );
 }

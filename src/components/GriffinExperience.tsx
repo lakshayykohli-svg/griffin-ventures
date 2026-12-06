@@ -2,9 +2,8 @@
 
 import React, { useState } from "react";
 import type {
-  AboutContent,
+  AboutSectionContent,
   Conference,
-  FootprintChapter,
   GalleryItem,
   HeroContent,
   MetricItem,
@@ -24,16 +23,14 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { InquirySection } from "@/components/sections/InquirySection";
 import { Footer } from "@/components/sections/Footer";
-import { Modal } from "@/components/ui/Modal";
-import { InquiryFormCard } from "@/components/ui/InquiryFormCard";
+import { InquiryModal } from "@/components/ui/InquiryModal";
 
 interface GriffinExperienceProps {
   settings: SiteSettings;
   hero: HeroContent;
-  partners: PartnerSchool[];
   metrics: MetricItem[];
-  about: AboutContent;
-  chapters: FootprintChapter[];
+  partners: PartnerSchool[];
+  about: AboutSectionContent;
   conferences: Conference[];
   founder: TeamMember;
   secretariat: TeamMember[];
@@ -44,10 +41,9 @@ interface GriffinExperienceProps {
 export function GriffinExperience({
   settings,
   hero,
-  partners,
   metrics,
+  partners,
   about,
-  chapters,
   conferences,
   founder,
   secretariat,
@@ -56,16 +52,16 @@ export function GriffinExperience({
 }: GriffinExperienceProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"host" | "delegate">("host");
-  const [preselectedInterest, setPreselectedInterest] = useState("");
+  const [preselectedConference, setPreselectedConference] = useState<string>("");
 
-  const openInquiry = (mode: "host" | "delegate" = "host", interest = "") => {
+  const openInquiry = (mode: "host" | "delegate" = "host", conference = "") => {
     setModalMode(mode);
-    setPreselectedInterest(interest);
+    setPreselectedConference(conference);
     setModalOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F2EDEA] text-[#1C1214]">
+    <div className="relative min-h-screen bg-[#09090B] text-[#F5F4F0]">
       <Navbar
         settings={settings}
         onOpenInquiry={(mode = "host") => openInquiry(mode)}
@@ -74,25 +70,18 @@ export function GriffinExperience({
       <main>
         <HeroSection
           content={hero}
-          conferences={conferences}
-          onSchoolDoorClick={() => openInquiry("host")}
+          onPartnerClick={() => openInquiry("host")}
         />
 
         <PartnerMarqueeSection partners={partners} />
 
         <MetricsSection metrics={metrics} />
 
-        <AboutFootprintSection
-          about={about}
-          chapters={chapters}
-          onRequestProposal={() => openInquiry("host")}
-        />
+        <AboutFootprintSection content={about} />
 
         <ConferencesSection
           conferences={conferences}
-          onRegisterInterest={(conf) =>
-            openInquiry(conf.registrationOpen ? "delegate" : "host")
-          }
+          onRegisterInterest={(title) => openInquiry("delegate", title)}
         />
 
         <TeamSection founder={founder} secretariat={secretariat} />
@@ -106,18 +95,12 @@ export function GriffinExperience({
 
       <Footer settings={settings} />
 
-      <Modal
+      <InquiryModal
         open={modalOpen}
+        mode={modalMode}
+        preselectedConference={preselectedConference}
         onClose={() => setModalOpen(false)}
-        title={modalMode === "host" ? "Request a proposal" : "Register interest"}
-      >
-        <InquiryFormCard
-          settings={settings}
-          initialMode={modalMode}
-          preselectedInterest={preselectedInterest}
-          surface="paper"
-        />
-      </Modal>
+      />
     </div>
   );
 }
