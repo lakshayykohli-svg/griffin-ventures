@@ -194,10 +194,10 @@ export function Footer({ settings }: FooterProps) {
       </div>
 
       {/* Edge-to-Edge Monumental Brand Typography */}
-      <div className="relative z-10 w-full overflow-hidden border-t border-white/[0.06] pt-4 pb-2">
+      <div className="relative z-10 w-full overflow-hidden border-t border-white/[0.06] pt-5 pb-4 sm:pt-4 sm:pb-2">
         <p
           aria-hidden="true"
-          className="select-none whitespace-nowrap text-center font-display text-[clamp(2.05rem,9.8vw,12.2rem)] font-semibold leading-[0.84] tracking-[-0.03em] text-transparent bg-clip-text bg-gradient-to-b from-[#F5F4F0]/22 via-[#BD1225]/35 to-[#09090B] transition-all duration-700 hover:from-[#F5F4F0]/45 hover:via-[#E01E37]/60"
+          className="select-none whitespace-nowrap text-center font-display text-[clamp(2.1rem,9.8vw,12.2rem)] font-semibold leading-[0.86] tracking-[-0.03em] text-transparent bg-clip-text bg-gradient-to-b from-[#F5F4F0]/45 via-[#E01E37]/55 to-[#121216] transition-all duration-700 hover:from-[#F5F4F0]/70 hover:via-[#E01E37]/75"
         >
           GRIFFIN VENTURES
         </p>

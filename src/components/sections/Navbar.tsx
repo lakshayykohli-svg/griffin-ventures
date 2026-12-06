@@ -190,17 +190,28 @@ export function Navbar({ settings, onOpenInquiry }: NavbarProps) {
             </div>
 
             <div className="relative z-10 space-y-5">
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onOpenInquiry("host");
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#BD1225] px-6 py-3.5 text-sm font-semibold tracking-wide text-[#F5F4F0]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#BD1225] px-4 py-3.5 text-xs font-semibold tracking-wide text-[#F5F4F0]"
                 >
-                  <span>{settings.primaryCtaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <span>Host a MUN</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenInquiry("delegate");
+                  }}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-4 py-3.5 text-xs font-medium tracking-wide text-[#F5F4F0]"
+                >
+                  <span>Register</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#D4AF37]" />
                 </button>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[10px] tracking-[0.16em] text-[#8C8C94] uppercase">

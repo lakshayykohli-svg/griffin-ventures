@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,6 +21,14 @@ export function ConferenceDrawer({
   onRegisterClick,
 }: ConferenceDrawerProps) {
   const { stopScroll, startScroll } = useSmoothScroll();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     if (conference) {
@@ -44,7 +52,11 @@ export function ConferenceDrawer({
   return (
     <AnimatePresence>
       {conference && (
-        <div className="fixed inset-0 z-[80] flex justify-end" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-[80] flex items-end justify-end sm:items-stretch"
+          role="dialog"
+          aria-modal="true"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -54,16 +66,21 @@ export function ConferenceDrawer({
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
           />
 
-          {/* Slide-Over Panel */}
+          {/* Mobile Bottom Sheet -> Desktop Right Slide-Over Panel */}
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-white/10 bg-[#09090B] text-[#F5F4F0] shadow-2xl"
+            initial={isMobile ? { y: "100%" } : { x: "100%" }}
+            animate={isMobile ? { y: 0 } : { x: 0 }}
+            exit={isMobile ? { y: "100%" } : { x: "100%" }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex max-h-[90svh] w-full flex-col overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[#09090B] text-[#F5F4F0] shadow-2xl sm:h-full sm:max-h-none sm:max-w-2xl sm:rounded-none sm:border-l sm:border-t-0"
           >
+            {/* Mobile Sheet Drag Handle */}
+            <div className="sticky top-0 z-20 flex justify-center bg-[#09090B]/90 pt-3 pb-1 backdrop-blur-md sm:hidden">
+              <div className="h-1 w-12 rounded-full bg-white/25" />
+            </div>
+
             {/* Top Image Header */}
-            <div className="relative h-64 shrink-0 overflow-hidden border-b border-white/10 sm:h-72">
+            <div className="relative h-52 shrink-0 overflow-hidden border-b border-white/10 sm:h-72">
               <Image
                 src={conference.imageUrl}
                 alt={conference.name}
@@ -76,12 +93,12 @@ export function ConferenceDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dossier"
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#09090B]/80 text-[#F5F4F0] backdrop-blur-md transition-colors hover:border-[#BD1225] hover:bg-[#BD1225]"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#09090B]/80 text-[#F5F4F0] backdrop-blur-md transition-colors hover:border-[#BD1225] hover:bg-[#BD1225] sm:right-5 sm:top-5"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="absolute bottom-5 left-6 right-6">
+              <div className="absolute bottom-4 left-5 right-5 sm:bottom-5 sm:left-6 sm:right-6">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-[#D4AF37]/40 bg-[#BD1225] px-3 py-0.5 font-mono text-[10px] tracking-[0.16em] text-[#F5F4F0] uppercase">
                     {conference.edition}
@@ -90,15 +107,14 @@ export function ConferenceDrawer({
                     {conference.status}
                   </span>
                 </div>
-                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#F5F4F0] sm:text-4xl">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F5F4F0] sm:text-4xl">
                   {conference.name}
                 </h2>
               </div>
             </div>
 
             {/* Body Content */}
-            <div className="flex-1 space-y-8 p-6 sm:p-8">
-              {/* Quick Meta Grid */}
+            <div className="flex-1 space-y-7 p-5 sm:space-y-8 sm:p-8">
               <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#121216] p-4 sm:grid-cols-3">
                 <div className="space-y-1">
                   <p className="flex items-center gap-1.5 font-mono text-[10px] text-[#8C8C94] uppercase">
@@ -123,7 +139,6 @@ export function ConferenceDrawer({
                 </div>
               </div>
 
-              {/* Overview */}
               <div>
                 <p className="font-mono text-[11px] tracking-[0.2em] text-[#D4AF37] uppercase">
                   Executive Overview
@@ -136,13 +151,10 @@ export function ConferenceDrawer({
                 </p>
               </div>
 
-              {/* Committees Matrix */}
               <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <p className="font-mono text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase">
-                    Committees &amp; Agendas ({conference.committees.length})
-                  </p>
-                </div>
+                <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase">
+                  Committees &amp; Agendas ({conference.committees.length})
+                </p>
 
                 <div className="space-y-3">
                   {conference.committees.map((comm) => (
@@ -179,7 +191,6 @@ export function ConferenceDrawer({
                 </div>
               </div>
 
-              {/* Executive Board Highlights */}
               <div>
                 <p className="mb-3 font-mono text-[11px] tracking-[0.2em] text-[#C9B38C] uppercase">
                   Executive Board &amp; Secretariat Highlights
@@ -204,13 +215,13 @@ export function ConferenceDrawer({
             </div>
 
             {/* Sticky Bottom Action Bar */}
-            <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#09090B]/95 px-6 py-4 backdrop-blur-xl">
+            <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#09090B]/95 px-5 py-4 backdrop-blur-xl sm:px-6">
               <Link
                 href={`/conferences/${conference.slug}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.16em] text-[#C9B38C] uppercase hover:text-[#F5F4F0]"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-[#C9B38C] uppercase hover:text-[#F5F4F0]"
               >
-                <span>Open Full Dossier Page</span>
+                <span>Open Full Dossier</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </Link>
 

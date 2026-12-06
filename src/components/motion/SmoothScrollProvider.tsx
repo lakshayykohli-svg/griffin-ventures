@@ -35,12 +35,16 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       return;
     }
 
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouchDevice) {
+      return;
+    }
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;

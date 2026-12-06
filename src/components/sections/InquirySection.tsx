@@ -14,7 +14,7 @@ export function InquirySection({ settings }: InquirySectionProps) {
   return (
     <section
       id="partner"
-      className="relative overflow-hidden bg-gradient-to-br from-[#4A040E] via-[#1C0408] to-[#09090B] px-5 py-24 text-[#F5F4F0] sm:px-10 sm:py-32"
+      className="relative overflow-hidden bg-gradient-to-br from-[#4A040E] via-[#1C0408] to-[#09090B] px-4 py-16 text-[#F5F4F0] sm:px-10 sm:py-32"
     >
       <div className="grain-overlay pointer-events-none absolute inset-0 opacity-60" />
       <div

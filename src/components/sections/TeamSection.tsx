@@ -80,29 +80,29 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
       <div
         ref={founderContainerRef}
         data-surface="light"
-        className="bg-[#F7F5F0] px-5 py-24 text-[#111113] sm:px-10 sm:py-32"
+        className="bg-[#F7F5F0] px-4 py-16 text-[#111113] sm:px-10 sm:py-32"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[#111113]/12 pb-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#111113]/12 pb-5 sm:mb-12 sm:pb-6">
             <div>
-              <p className="mb-2 font-mono text-[11px] tracking-[0.24em] text-[#BD1225] uppercase">
+              <p className="mb-2 font-mono text-[10px] tracking-[0.22em] text-[#BD1225] uppercase sm:text-[11px] sm:tracking-[0.24em]">
                 Founder Spotlight &amp; Office of the Executive
               </p>
-              <TextReveal as="h2" className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+              <TextReveal as="h2" className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">
                 Stewarding a{" "}
                 <span className="italic font-normal text-[#BD1225]">National Standard</span>
               </TextReveal>
             </div>
-            <span className="font-mono text-xs tracking-[0.18em] text-[#111113]/60 uppercase">
+            <span className="font-mono text-[11px] tracking-[0.16em] text-[#111113]/60 uppercase sm:text-xs sm:tracking-[0.18em]">
               {founder.tenure}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12">
             {/* Framed Parallax Portrait Container */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-[#111113]/15 bg-[#09090B] shadow-[0_30px_70px_-28px_rgba(17,17,19,0.45)]">
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div className="relative overflow-hidden rounded-2xl border border-[#111113]/15 bg-[#09090B] shadow-[0_30px_70px_-28px_rgba(17,17,19,0.45)] sm:rounded-3xl">
+                <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[4/5]">
                   <motion.div
                     style={{ y: portraitY }}
                     className="relative h-[112%] w-full"
@@ -181,39 +181,44 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
       </div>
 
       {/* PART B — THE CORE SECRETARIAT (Dark Obsidian Interactive Horizontal Track) */}
-      <div className="border-t border-white/10 bg-[#09090B] py-24 text-[#F5F4F0] sm:py-28">
-        <div className="mx-auto mb-10 flex max-w-6xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-end sm:px-10">
+      <div className="border-t border-white/10 bg-[#09090B] py-16 text-[#F5F4F0] sm:py-28">
+        <div className="mx-auto mb-8 flex max-w-6xl flex-col justify-between gap-5 px-4 sm:mb-10 sm:flex-row sm:items-end sm:px-10">
           <div>
-            <p className="mb-3 font-mono text-[11px] tracking-[0.24em] text-[#BD1225] uppercase">
+            <p className="mb-2 font-mono text-[10px] tracking-[0.22em] text-[#BD1225] uppercase sm:mb-3 sm:text-[11px] sm:tracking-[0.24em]">
               The Core Secretariat
             </p>
-            <TextReveal as="h2" className="font-display text-4xl font-medium tracking-tight sm:text-5xl">
+            <TextReveal as="h2" className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
               Commanding Every{" "}
               <span className="italic text-[#C9B38C]">Chamber &amp; Campus</span>
             </TextReveal>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => scrollCarousel("prev")}
-              aria-label="Scroll Secretariat left"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#121216] text-[#F5F4F0] transition-colors hover:border-[#BD1225] hover:bg-[#BD1225]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollCarousel("next")}
-              aria-label="Scroll Secretariat right"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#121216] text-[#F5F4F0] transition-colors hover:border-[#BD1225] hover:bg-[#BD1225]"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <span className="font-mono text-[10px] tracking-[0.16em] text-[#8C8C94] uppercase sm:hidden">
+              Tap card for full bio
+            </span>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => scrollCarousel("prev")}
+                aria-label="Scroll Secretariat left"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#121216] text-[#F5F4F0] transition-colors hover:border-[#BD1225] hover:bg-[#BD1225] sm:h-11 sm:w-11"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollCarousel("next")}
+                aria-label="Scroll Secretariat right"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#121216] text-[#F5F4F0] transition-colors hover:border-[#BD1225] hover:bg-[#BD1225] sm:h-11 sm:w-11"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Drag-to-Scroll Horizontal Showcase */}
+        {/* Drag-to-Scroll + Mobile Snap Horizontal Showcase */}
         <div
           ref={trackRef}
           onMouseDown={handleTrackMouseDown}
@@ -221,11 +226,12 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
           data-cursor="DRAG"
-          className="mx-auto flex max-w-[1440px] cursor-grab gap-5 overflow-x-auto px-5 pb-4 active:cursor-grabbing sm:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mx-auto flex max-w-[1440px] snap-x snap-mandatory cursor-grab gap-4 overflow-x-auto px-4 pb-4 active:cursor-grabbing sm:snap-none sm:gap-5 sm:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {secretariat.map((member) => (
-            <div
+            <motion.div
               key={member.id}
+              whileTap={{ scale: 0.985 }}
               onClick={() => openBioModal(member)}
               data-cursor="READ BIO"
               role="button"
@@ -236,7 +242,7 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
                   openBioModal(member);
                 }
               }}
-              className="group relative w-[280px] shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-[#121216] transition-all duration-500 hover:border-[#BD1225]/65 sm:w-[320px]"
+              className="group relative w-[76vw] max-w-[290px] shrink-0 snap-center overflow-hidden rounded-2xl border border-white/10 bg-[#121216] transition-all duration-500 hover:border-[#BD1225]/65 sm:w-[320px] sm:max-w-none sm:rounded-3xl"
             >
               <div className="relative aspect-[4/5] overflow-hidden border-b border-white/10">
                 <Image
@@ -244,7 +250,7 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
                   alt={member.name}
                   fill
                   draggable={false}
-                  className="object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                  className="object-cover grayscale-0 transition-all duration-700 group-hover:scale-105 md:grayscale md:group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-transparent" />
 
@@ -268,7 +274,7 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

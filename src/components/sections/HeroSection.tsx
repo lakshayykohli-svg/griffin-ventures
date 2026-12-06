@@ -76,15 +76,15 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mx-auto flex w-full max-w-6xl justify-center sm:justify-start"
+        transition={{ duration: 0.75, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 mx-auto flex w-full max-w-6xl justify-start"
       >
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4AF37]/30 bg-[#121216]/80 px-4 py-1.5 backdrop-blur-md">
-          <span className="relative flex h-2 w-2">
+        <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#121216]/85 px-3.5 py-1.5 backdrop-blur-md sm:gap-2.5 sm:px-4">
+          <span className="relative flex h-2 w-2 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E01E37] opacity-80" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#BD1225]" />
           </span>
-          <span className="font-mono text-[10px] tracking-[0.22em] text-[#F5F4F0] uppercase sm:text-[11px]">
+          <span className="truncate font-mono text-[9.5px] tracking-[0.14em] text-[#F5F4F0] uppercase sm:text-[11px] sm:tracking-[0.22em]">
             {content.liveBadge}
           </span>
         </div>
@@ -93,14 +93,14 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
       {/* Monumental Split-Line Editorial Centerpiece */}
       <motion.div
         style={{ opacity: contentOpacity }}
-        className="relative z-10 mx-auto my-auto w-full max-w-6xl py-10 sm:py-12"
+        className="relative z-10 mx-auto my-auto w-full max-w-6xl py-6 sm:py-12"
       >
         <div className="max-w-5xl">
-          <h1 className="font-display text-[clamp(2.5rem,7.2vw,6.35rem)] font-medium leading-[0.94] tracking-[-0.025em] text-[#F5F4F0]">
+          <h1 className="font-display text-[clamp(2.65rem,11vw,6.35rem)] font-medium leading-[0.95] tracking-[-0.025em] text-[#F5F4F0]">
             <motion.span
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.9, delay: 1.0, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.85, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="block"
             >
               {content.headlineLine1}{" "}
@@ -111,7 +111,7 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
             <motion.span
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.9, delay: 1.12, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.85, delay: 1.02, ease: [0.16, 1, 0.3, 1] }}
               className="mt-1 block"
             >
               {content.headlineLine2}{" "}
@@ -122,26 +122,26 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
           </h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-2xl text-sm leading-relaxed text-[#F5F4F0]/78 sm:mt-8 sm:text-lg"
+            transition={{ duration: 0.8, delay: 1.12, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#F5F4F0]/80 sm:mt-8 sm:text-lg"
           >
             {content.subheadline}
           </motion.p>
 
           {/* Dual Magnetic Pill CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 1.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-4 sm:mt-10"
+            transition={{ duration: 0.8, delay: 1.22, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
             <MagneticButton
               variant="crimson"
               cursorLabel="EXPLORE"
               onClick={() => scrollTo("#conferences")}
-              className="px-7 py-3.5 text-sm font-semibold"
+              className="w-full justify-center px-6 py-3.5 text-sm font-semibold sm:w-auto sm:px-7"
             >
               <span>{content.primaryCta}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -151,7 +151,7 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
               variant="ghost-dark"
               cursorLabel="PARTNER"
               onClick={onPartnerClick}
-              className="px-7 py-3.5 text-sm font-medium"
+              className="w-full justify-center px-6 py-3.5 text-sm font-medium sm:w-auto sm:px-7"
             >
               <Sparkles className="h-4 w-4 text-[#D4AF37]" />
               <span>{content.secondaryCta}</span>
@@ -164,20 +164,20 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, delay: 1.45 }}
-        className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-end"
+        transition={{ duration: 0.85, delay: 1.3 }}
+        className="relative z-10 mx-auto flex w-full max-w-6xl items-end justify-between gap-4 border-t border-white/10 pt-4 sm:pt-5"
       >
-        <div className="flex items-center gap-4">
-          <div className="h-8 w-[2px] bg-gradient-to-b from-[#BD1225] to-[#D4AF37]" />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="h-9 w-[2px] shrink-0 bg-gradient-to-b from-[#BD1225] to-[#D4AF37]" />
           <div>
-            <p className="font-mono text-[10px] tracking-[0.2em] text-[#C9B38C] uppercase">
+            <p className="font-mono text-[9.5px] tracking-[0.18em] text-[#C9B38C] uppercase sm:text-[10px] sm:tracking-[0.2em]">
               {content.editionHighlight.label}
             </p>
-            <p className="mt-0.5 text-sm font-medium text-[#F5F4F0]">
+            <p className="mt-0.5 text-xs font-medium text-[#F5F4F0] sm:text-sm">
               <span className="font-semibold text-[#F5F4F0]">
                 {content.editionHighlight.metric}
               </span>
-              <span className="mx-2 text-white/30">•</span>
+              <span className="mx-1.5 text-white/30 sm:mx-2">•</span>
               <span className="text-[#8C8C94]">{content.editionHighlight.subtext}</span>
             </p>
           </div>
@@ -187,10 +187,11 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
           type="button"
           onClick={() => scrollTo("#marquee")}
           data-cursor="SCROLL"
-          className="group inline-flex items-center gap-3 self-end font-mono text-[10px] tracking-[0.22em] text-[#8C8C94] uppercase transition-colors hover:text-[#F5F4F0]"
+          aria-label={content.scrollCueLabel}
+          className="group inline-flex shrink-0 items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] text-[#8C8C94] uppercase transition-colors hover:text-[#F5F4F0]"
         >
-          <span>{content.scrollCueLabel}</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:border-[#BD1225] group-hover:bg-[#BD1225]/20">
+          <span className="hidden sm:inline">{content.scrollCueLabel}</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:border-[#BD1225] group-hover:bg-[#BD1225]/20">
             <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#D4AF37]" />
           </span>
         </button>

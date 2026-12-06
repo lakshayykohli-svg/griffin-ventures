@@ -135,23 +135,23 @@ export function InquiryFormCard({
   }
 
   return (
-    <div className="rounded-3xl border border-white/12 bg-[#121216]/95 p-6 text-[#F5F4F0] shadow-2xl backdrop-blur-xl sm:p-8">
+    <div className="rounded-2xl border border-white/12 bg-[#121216]/95 p-4 text-[#F5F4F0] shadow-2xl backdrop-blur-xl sm:rounded-3xl sm:p-8">
       {/* Dual Audience Mode Tabs */}
-      <div className="mb-6 grid grid-cols-1 gap-2 rounded-2xl border border-white/10 bg-[#09090B] p-1.5 sm:grid-cols-2">
+      <div className="mb-5 grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#09090B] p-1 sm:mb-6 sm:gap-2 sm:p-1.5">
         <button
           type="button"
           onClick={() => {
             setMode("host");
             setError("");
           }}
-          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium tracking-wide transition-all ${
+          className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-[11px] font-medium tracking-wide transition-all sm:gap-2 sm:px-4 sm:text-xs ${
             mode === "host"
               ? "bg-[#BD1225] text-[#F5F4F0] shadow-md"
               : "text-[#8C8C94] hover:text-[#F5F4F0]"
           }`}
         >
-          <Building2 className="h-3.5 w-3.5" />
-          <span>Host a MUN at Your School</span>
+          <Building2 className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Host a MUN</span>
         </button>
         <button
           type="button"
@@ -159,14 +159,14 @@ export function InquiryFormCard({
             setMode("delegate");
             setError("");
           }}
-          className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-medium tracking-wide transition-all ${
+          className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2.5 text-[11px] font-medium tracking-wide transition-all sm:gap-2 sm:px-4 sm:text-xs ${
             mode === "delegate"
               ? "bg-[#BD1225] text-[#F5F4F0] shadow-md"
               : "text-[#8C8C94] hover:text-[#F5F4F0]"
           }`}
         >
-          <GraduationCap className="h-3.5 w-3.5" />
-          <span>Delegate / Ambassador</span>
+          <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Delegate</span>
         </button>
       </div>
 

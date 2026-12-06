@@ -89,8 +89,9 @@ export function MagneticButton({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={handleMouseLeave}
       animate={{ x: pos.x, y: pos.y }}
+      whileTap={{ scale: 0.975 }}
       transition={{ type: "spring", stiffness: 280, damping: 20, mass: 0.3 }}
-      className="inline-block"
+      className={className.includes("w-full") ? "block w-full sm:inline-block sm:w-auto" : "inline-block"}
       data-cursor={cursorLabel}
     >
       {href ? (

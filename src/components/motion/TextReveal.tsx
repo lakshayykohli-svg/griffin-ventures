@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 interface TextRevealProps {
   children: React.ReactNode;
@@ -11,7 +11,8 @@ interface TextRevealProps {
 }
 
 /**
- * Masked upward clip-path reveal for editorial display lines and headers.
+ * Reliable masked upward reveal across mobile & desktop.
+ * Uses amount: "some" so tall multi-line mobile headlines always trigger cleanly.
  */
 export function TextReveal({
   children,
@@ -19,16 +20,23 @@ export function TextReveal({
   className = "",
   as = "div",
 }: TextRevealProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
   const Tag = motion[as];
 
   return (
-    <div className="overflow-hidden">
+    <div ref={ref} className="overflow-hidden">
       <Tag
-        initial={{ y: "105%", opacity: 0.05, clipPath: "inset(0 0 100% 0)" }}
-        whileInView={{ y: "0%", opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-        viewport={{ once: true, amount: 0.25 }}
+        initial={reduced ? { y: 0, opacity: 1 } : { y: "36%", opacity: 0 }}
+        animate={inView || reduced ? { y: "0%", opacity: 1 } : undefined}
         transition={{
-          duration: 0.85,
+          duration: reduced ? 0.1 : 0.72,
           delay,
           ease: [0.16, 1, 0.3, 1],
         }}
