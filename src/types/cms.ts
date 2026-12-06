@@ -1,126 +1,140 @@
+export type ProvenanceStatus = "verified" | "placeholder";
+
+export interface ContentMeta {
+  seed?: boolean;
+  status: ProvenanceStatus;
+  source: string;
+}
+
+export interface MediaAsset {
+  src: string | null;
+  alt: string;
+  shotDescription: string;
+  width: number;
+  height: number;
+  optimizedSlug?: string;
+}
+
 export type NavLink = {
   label: string;
   href: string;
 };
 
-export interface SiteSettings {
+export interface SiteSettings extends ContentMeta {
   brandName: string;
   tagline: string;
-  sinceYear: string;
-  registrationLabel: string;
-  ratingLabel: string;
+  foundedYear: number;
+  registrationText: string;
   headquarters: string;
   email: string;
-  phone: string;
+  whatsappNumber?: string;
   instagramHandle: string;
   instagramUrl: string;
   linktreeUrl: string;
   linkedinUrl: string;
   navLinks: NavLink[];
   primaryCtaLabel: string;
-  adminPortalRoute: string;
-  instagramPreviewTiles: {
+  instagramTiles: {
     id: string;
-    caption: string;
-    editionTag: string;
-    imageUrl: string;
-    aspectLabel: string;
+    label: string;
+    edition: string;
+    href: string;
+    media: MediaAsset;
+    seed?: boolean;
+    status: ProvenanceStatus;
+    source: string;
   }[];
 }
 
-export interface HeroContent {
-  liveBadge: string;
-  headlineLine1: string;
-  headlineEmphasis1: string;
-  headlineLine2: string;
-  headlineEmphasis2: string;
+export interface HeroContent extends ContentMeta {
+  headline: string;
   subheadline: string;
-  primaryCta: string;
-  secondaryCta: string;
-  backgroundImage: string;
-  scrollCueLabel: string;
-  editionHighlight: {
-    label: string;
-    metric: string;
-    subtext: string;
-  };
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+  media: MediaAsset;
 }
 
-export interface MetricItem {
+export interface AboutContent extends ContentMeta {
+  heading: string;
+  preamble: string;
+  clauses: {
+    number: number;
+    text: string;
+  }[];
+  ctaLabel: string;
+}
+
+export interface FootprintChapter extends ContentMeta {
+  id: string;
+  title: string;
+  coordinatesLabel: string;
+  lat: number;
+  lng: number;
+  summary: string;
+  facts: string[];
+}
+
+export interface MetricItem extends ContentMeta {
   id: string;
   value: number;
   suffix: string;
-  prefix?: string;
-  label: string;
-  sublabel: string;
-  code: string;
-  accentTag: string;
-  gridSpan: "wide" | "standard";
+  description: string;
+  dominant?: boolean;
 }
 
-export interface PartnerSchool {
+export interface PartnerSchool extends ContentMeta {
   id: string;
   name: string;
-  shortCode: string;
+  shortName: string;
   city: string;
-  circuit: "GD Goenka Circuit" | "Delhi NCR" | "Siliguri" | "University Partner";
-  editionsHosted: string;
-  isFeatured?: boolean;
-}
-
-export interface FootprintChapter {
-  id: string;
-  regionCode: string;
-  title: string;
-  subtitle: string;
-  coordinates: string;
-  coordinatesNumeric: { lat: number; lng: number };
-  status: string;
-  description: string;
-  milestones: string[];
-  featuredEditions: string[];
+  logoPath: string | null;
+  href?: string;
 }
 
 export interface Committee {
   id: string;
-  acronym: string;
+  code: string;
   name: string;
-  track: string;
-  agenda: string;
-  difficulty: "Beginner Friendly" | "Intermediate" | "Crisis / Flagship";
-  mode: "In-Person" | "Online" | "Double Delegation";
-  awardPool?: string;
+  oneLineDescription: string;
+  awardNote?: string;
 }
 
-export interface Conference {
+export interface ExecutiveBoardHighlight {
+  role: string;
+  committee: string;
+  credential: string;
+}
+
+export interface Conference extends ContentMeta {
   id: string;
   slug: string;
+  code: string;
   name: string;
   edition: string;
-  status: "Upcoming" | "Completed" | "Registrations Open";
-  region: "Delhi NCR" | "Siliguri" | "GD Goenka Circuit";
+  region: "Delhi NCR" | "Siliguri" | "GD Goenka";
+  tags: string[];
   venue: string;
   city: string;
-  dateLabel: string;
+  startDate: string; // ISO YYYY-MM-DD (used to compute upcoming/past)
+  endDate: string;
+  dateDisplay: string;
   delegateCount: string;
+  feeDisplay?: string;
   prizePool?: string;
-  tagline: string;
+  registrationOpen: boolean;
+  registrationUrl?: string;
+  brochureUrl?: string;
   summary: string;
-  imageUrl: string;
-  committeeTags: string[];
-  committees: Committee[];
-  executiveBoardHighlights: {
-    role: string;
-    committee: string;
-    name: string;
-    credential: string;
+  weekendSchedule?: {
+    day: string;
+    items: string[];
   }[];
-  galleryImages: string[];
-  registrationCtaLabel: string;
-  brochureAvailable: boolean;
+  committees: Committee[];
+  executiveBoard: ExecutiveBoardHighlight[];
+  gallery: MediaAsset[];
 }
 
-export interface TeamMember {
+export interface TeamMember extends ContentMeta {
   id: string;
   name: string;
   role: string;
@@ -128,35 +142,28 @@ export interface TeamMember {
   isFounder?: boolean;
   quote?: string;
   bio: string;
-  shortBio: string;
-  tenure: string;
-  conferencesLed: number;
-  imageUrl: string;
+  media: MediaAsset;
   socials: {
     instagram?: string;
     linkedin?: string;
   };
 }
 
-export interface GalleryItem {
+export interface GalleryItem extends ContentMeta {
   id: string;
   title: string;
-  caption: string;
   conference: string;
-  category: "Debate" | "Gavel & Crisis" | "Awards" | "Campus & Socials";
-  imageUrl: string;
-  aspect: "tall" | "wide" | "square";
+  span: "tall" | "wide" | "square";
+  media: MediaAsset;
 }
 
-export interface Testimonial {
+export interface Testimonial extends ContentMeta {
   id: string;
-  category: "Institutional" | "Delegate";
+  audience: "school" | "delegate";
   quote: string;
-  authorName: string;
-  authorRole: string;
-  institution: string;
-  edition: string;
-  rating?: string;
+  attribution: string;
+  context: string;
+  permissionConfirmed: boolean;
 }
 
 export interface InquirySubmission {
@@ -169,20 +176,6 @@ export interface InquirySubmission {
   phone: string;
   expectedDelegates?: string;
   preferredMonth?: string;
-  conferenceInterest?: string;
+  interestType?: string;
   notes?: string;
-  submittedAt?: string;
-}
-
-export interface AboutSectionContent {
-  eyebrow: string;
-  headline: string;
-  headlineItalic: string;
-  paragraphs: string[];
-  pillars: {
-    code: string;
-    title: string;
-    detail: string;
-  }[];
-  chapters: FootprintChapter[];
 }

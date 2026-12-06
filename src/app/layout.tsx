@@ -1,33 +1,55 @@
 import type { Metadata } from "next";
-import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/700.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
-import "@fontsource/cormorant-garamond/600-italic.css";
-import "@fontsource/plus-jakarta-sans/400.css";
-import "@fontsource/plus-jakarta-sans/500.css";
-import "@fontsource/plus-jakarta-sans/600.css";
-import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/500.css";
+import "@fontsource/newsreader/600.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/schibsted-grotesk/400.css";
+import "@fontsource/schibsted-grotesk/500.css";
+import "@fontsource/schibsted-grotesk/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
-import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { Preloader } from "@/components/motion/Preloader";
 
+const SITE_URL = "https://lakshayykohli-svg.github.io/griffin-ventures/";
+
 export const metadata: Metadata = {
-  title: "Griffin Ventures — Premier Youth-Led MUN & Leadership Circuit | Delhi & Pan-India",
+  metadataBase: new URL(SITE_URL),
+  title: "Griffin Ventures | Student-led Model UN in Delhi NCR and Siliguri",
   description:
-    "Commitment Towards Quality. Delivering Delhi NCR's flagship Model United Nations conferences across the GD Goenka circuit, University of Delhi campuses, and Siliguri since 2023.",
-  keywords: [
-    "Griffin Ventures",
-    "Model United Nations Delhi",
-    "The Griffin Youth Summit",
-    "GD Goenka MUN",
-    "Siliguri MUN",
-    "Nayan Bansal",
+    "Griffin Ventures runs student-led Model UN conferences for schools and colleges across Delhi NCR and Siliguri since 2023.",
+  openGraph: {
+    title: "Griffin Ventures | The floor is open.",
+    description:
+      "Student-led Model UN conferences for schools and colleges across Delhi NCR and Siliguri since 2023.",
+    type: "website",
+    url: SITE_URL,
+    siteName: "Griffin Ventures",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Griffin Ventures",
+  url: SITE_URL,
+  foundingDate: "2023",
+  founder: {
+    "@type": "Person",
+    name: "Nayan Bansal",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "New Delhi",
+    addressCountry: "IN",
+  },
+  email: "info@griffinventures.in",
+  sameAs: [
+    "https://www.instagram.com/griffin.ventures/",
+    "https://www.linkedin.com/company/griffin-ventures-mun/",
+    "https://linktr.ee/info.griffin.ventures",
   ],
 };
 
@@ -38,7 +60,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-[#09090B] font-sans text-[#F5F4F0] antialiased">
+      <body className="bg-[#F2EDEA] font-sans text-[#1C1214] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <SmoothScrollProvider>
           <Preloader />
           <CustomCursor />

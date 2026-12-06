@@ -1,12 +1,13 @@
 import React from "react";
 import {
-  getAboutContent,
+  getAbout,
   getConferences,
-  getFounderProfile,
-  getGalleryItems,
-  getHeroContent,
+  getFootprint,
+  getFounder,
+  getGallery,
+  getHero,
   getMetrics,
-  getPartnerSchools,
+  getPartners,
   getSecretariat,
   getSiteSettings,
   getTestimonials,
@@ -17,9 +18,10 @@ export default async function HomePage() {
   const [
     settings,
     hero,
-    metrics,
     partners,
+    metrics,
     about,
+    chapters,
     conferences,
     founder,
     secretariat,
@@ -27,14 +29,15 @@ export default async function HomePage() {
     testimonials,
   ] = await Promise.all([
     getSiteSettings(),
-    getHeroContent(),
+    getHero(),
+    getPartners(),
     getMetrics(),
-    getPartnerSchools(),
-    getAboutContent(),
+    getAbout(),
+    getFootprint(),
     getConferences(),
-    getFounderProfile(),
+    getFounder(),
     getSecretariat(),
-    getGalleryItems(),
+    getGallery(),
     getTestimonials(),
   ]);
 
@@ -42,9 +45,10 @@ export default async function HomePage() {
     <GriffinExperience
       settings={settings}
       hero={hero}
-      metrics={metrics}
       partners={partners}
+      metrics={metrics}
       about={about}
+      chapters={chapters}
       conferences={conferences}
       founder={founder}
       secretariat={secretariat}

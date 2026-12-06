@@ -1,114 +1,109 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React from "react";
 import type { MetricItem } from "@/types/cms";
 import { OdometerCounter } from "@/components/motion/OdometerCounter";
-import { TextReveal } from "@/components/motion/TextReveal";
 
 interface MetricsSectionProps {
   metrics: MetricItem[];
 }
 
-function MetricBentoCard({ item, index }: { item: MetricItem; index: number }) {
-  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, active: false });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setSpotlight({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    });
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      data-cursor="IMPACT"
-      className={`group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#121216] p-7 transition-colors duration-500 hover:border-[#BD1225]/55 sm:p-9 ${
-        item.gridSpan === "wide" ? "lg:col-span-7" : "lg:col-span-5"
-      }`}
-    >
-      {/* Dynamic Cursor-Tracking Crimson Radial Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spotlight.active ? 1 : 0,
-          background: `radial-gradient(380px circle at ${spotlight.x}px ${spotlight.y}px, rgba(189, 18, 37, 0.24), rgba(92, 3, 5, 0.08) 45%, transparent 72%)`,
-        }}
-      />
-
-      {/* Subtle Corner Accent Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#BD1225]/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-      />
-
-      <div className="relative z-10 flex h-full flex-col justify-between gap-10">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-[#8C8C94] uppercase">
-            {item.code}
-          </span>
-          <span className="rounded-full border border-[#C9B38C]/30 bg-white/[0.03] px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#D4AF37] uppercase">
-            {item.accentTag}
-          </span>
-        </div>
-
-        <div>
-          <div className="font-mono text-[clamp(3rem,6vw,4.75rem)] font-semibold tracking-tight text-[#F5F4F0]">
-            <OdometerCounter
-              value={item.value}
-              suffix={item.suffix}
-              prefix={item.prefix}
-            />
-          </div>
-
-          <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-[#F5F4F0] sm:text-3xl">
-            {item.label}
-          </h3>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[#8C8C94]">
-            {item.sublabel}
-          </p>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 export function MetricsSection({ metrics }: MetricsSectionProps) {
+  const dominant = metrics.find((m) => m.dominant) ?? metrics[0];
+  const supportingTop = metrics.filter((m) => m.id !== dominant.id).slice(0, 2);
+  const bottomItem = metrics.filter((m) => m.id !== dominant.id)[2];
+
+  const isDev = process.env.NODE_ENV === "development";
+
   return (
     <section
-      id="impact"
-      className="relative bg-[#09090B] px-5 py-20 text-[#F5F4F0] sm:px-10 sm:py-28"
+      id="metrics"
+      data-surface="dark"
+      aria-label="Conference track record"
+      className="section-pad bg-[#3B0A15] px-5 text-[#F2EDEA] sm:px-8"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
-          <div>
-            <p className="mb-3 font-mono text-[11px] tracking-[0.24em] text-[#BD1225] uppercase">
-              Measured Track Record
-            </p>
-            <TextReveal as="h2" className="font-display text-4xl font-medium tracking-tight sm:text-5xl">
-              Scale Backed by{" "}
-              <span className="italic text-[#C9B38C]">Institutional Rigor</span>
-            </TextReveal>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8C8C94]">
-            Every edition is governed with strict tabular transparency—from single-summit delegate turnouts above 1,111+ to verifiable merit pools and recurring school partnerships.
+      <div className="mx-auto max-w-[1320px]">
+        <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-none">
+            By the numbers
+          </h2>
+          <p className="font-sans text-[15px] text-[#B9A9AC]">
+            Since 2023 in Delhi NCR and Siliguri
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {metrics.map((item, idx) => (
-            <MetricBentoCard key={item.id} item={item} index={idx} />
+        {/* Asymmetric Wireframe: 1 dominant 2-row metric + 2 stacked + 1 bottom row */}
+        <div className="grid grid-cols-1 border border-[rgba(242,237,234,0.14)] lg:grid-cols-12">
+          {/* Dominant Cell (left 7 cols, 2 rows tall) */}
+          <div className="flex flex-col justify-between border-b border-[rgba(242,237,234,0.14)] p-7 sm:p-10 lg:col-span-7 lg:row-span-2 lg:border-b-0 lg:border-r">
+            <div className="flex items-start justify-between gap-4">
+              <OdometerCounter
+                value={dominant.value}
+                suffix={dominant.suffix}
+                label={dominant.description}
+                className="text-[clamp(4.25rem,9.5vw,8.25rem)] font-medium text-[#F2EDEA]"
+              />
+              {isDev && dominant.seed && (
+                <span className="border border-[rgba(242,237,234,0.25)] px-2 py-0.5 font-sans text-[11px] text-[#B9A9AC]">
+                  Seed
+                </span>
+              )}
+            </div>
+
+            <p className="font-editorial-body mt-8 max-w-[38ch] text-[#F2EDEA]">
+              {dominant.description}
+            </p>
+          </div>
+
+          {/* Two Stacked Supporting Cells (right 5 cols) */}
+          {supportingTop.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`flex flex-col justify-between p-7 sm:p-9 lg:col-span-5 ${
+                idx === 0 ? "border-b border-[rgba(242,237,234,0.14)]" : ""
+              }`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <OdometerCounter
+                  value={item.value}
+                  suffix={item.suffix}
+                  label={item.description}
+                  className="text-[clamp(2.75rem,4.5vw,4.25rem)] font-medium text-[#F2EDEA]"
+                />
+                {isDev && item.seed && (
+                  <span className="border border-[rgba(242,237,234,0.25)] px-2 py-0.5 font-sans text-[11px] text-[#B9A9AC]">
+                    Seed
+                  </span>
+                )}
+              </div>
+              <p className="mt-4 font-sans text-[15px] leading-relaxed text-[#B9A9AC]">
+                {item.description}
+              </p>
+            </div>
           ))}
         </div>
+
+        {/* Full-Width Bottom Row */}
+        {bottomItem && (
+          <div className="flex flex-col justify-between gap-4 border-x border-b border-[rgba(242,237,234,0.14)] p-7 sm:flex-row sm:items-baseline sm:p-9">
+            <div className="flex items-baseline gap-4">
+              <OdometerCounter
+                value={bottomItem.value}
+                suffix={bottomItem.suffix}
+                label={bottomItem.description}
+                className="text-[clamp(2.25rem,3.8vw,3.5rem)] font-medium text-[#F2EDEA]"
+              />
+              <p className="font-sans text-[15px] text-[#F2EDEA]">
+                {bottomItem.description}
+              </p>
+            </div>
+            {isDev && bottomItem.seed && (
+              <span className="border border-[rgba(242,237,234,0.25)] px-2 py-0.5 font-sans text-[11px] text-[#B9A9AC]">
+                Seed
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

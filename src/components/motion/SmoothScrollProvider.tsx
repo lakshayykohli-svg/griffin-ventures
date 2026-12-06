@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -28,34 +29,30 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mediaQuery.matches);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
 
-    if (mediaQuery.matches) {
+    if (mq.matches) {
       return;
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
-
     lenis.on("scroll", ScrollTrigger.update);
 
-    const tickerCallback = (time: number) => {
+    const onTick = (time: number) => {
       lenis.raf(time * 1000);
     };
-
-    gsap.ticker.add(tickerCallback);
+    gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(tickerCallback);
+      gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -63,13 +60,13 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   const scrollTo = (target: string | number | HTMLElement) => {
     if (lenisRef.current && !reducedMotion) {
-      lenisRef.current.scrollTo(target, { offset: -20, duration: 1.2 });
+      lenisRef.current.scrollTo(target, { offset: 0, duration: 1.05 });
       return;
     }
-
     if (typeof target === "string") {
-      const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      document.querySelector(target)?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
     } else if (typeof target === "number") {
       window.scrollTo({ top: target, behavior: reducedMotion ? "auto" : "smooth" });
     } else {
@@ -77,17 +74,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
   };
 
-  const stopScroll = () => {
-    lenisRef.current?.stop();
-  };
-
-  const startScroll = () => {
-    lenisRef.current?.start();
-  };
+  const stopScroll = () => lenisRef.current?.stop();
+  const startScroll = () => lenisRef.current?.start();
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo, stopScroll, startScroll }}>
-      {children}
-    </SmoothScrollContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollContext.Provider value={{ scrollTo, stopScroll, startScroll }}>
+        {children}
+      </SmoothScrollContext.Provider>
+    </MotionConfig>
   );
 }

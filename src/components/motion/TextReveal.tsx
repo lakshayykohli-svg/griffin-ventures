@@ -1,36 +1,52 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 interface TextRevealProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
-  as?: "div" | "h1" | "h2" | "h3" | "p" | "span";
+  as?: "h1" | "h2" | "blockquote" | "p";
 }
 
 /**
- * Masked upward clip-path reveal for editorial display lines and headers.
+ * Masked clip-path reveal reserved strictly for Hero headline,
+ * Founder pull quote, and Final CTA headline (per Section 7).
  */
 export function TextReveal({
   children,
   delay = 0,
   className = "",
-  as = "div",
+  as = "h2",
 }: TextRevealProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(containerRef, { once: true, amount: 0.05 });
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
   const Tag = motion[as];
 
   return (
-    <div className="overflow-hidden">
+    <div ref={containerRef} className="overflow-hidden">
       <Tag
-        initial={{ y: "105%", opacity: 0.05, clipPath: "inset(0 0 100% 0)" }}
-        whileInView={{ y: "0%", opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-        viewport={{ once: true, amount: 0.25 }}
+        initial={
+          reduced
+            ? { y: "0%", opacity: 1 }
+            : { y: "100%", clipPath: "inset(0 0 100% 0)" }
+        }
+        animate={
+          inView || reduced
+            ? { y: "0%", clipPath: "inset(0 0 0% 0)" }
+            : undefined
+        }
         transition={{
-          duration: 0.85,
+          duration: reduced ? 0.1 : 0.85,
           delay,
-          ease: [0.16, 1, 0.3, 1],
+          ease: [0.22, 1, 0.36, 1],
         }}
         className={className}
       >
