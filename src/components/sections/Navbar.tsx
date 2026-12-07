@@ -79,7 +79,6 @@ export function Navbar({ settings, onOpenInquiry }: NavbarProps) {
               scrollTo("#hero");
             }}
             className="group flex items-center gap-2.5 pr-2"
-            data-cursor="HOME"
           >
             <GriffinCrest
               size={34}
@@ -126,7 +125,6 @@ export function Navbar({ settings, onOpenInquiry }: NavbarProps) {
             <div className="hidden sm:block">
               <MagneticButton
                 variant="crimson"
-                cursorLabel="INQUIRE"
                 onClick={() => onOpenInquiry("host")}
                 className="!px-4 !py-2 !text-xs uppercase tracking-[0.12em]"
               >

@@ -227,7 +227,6 @@ export function ConferenceDrawer({
 
               <MagneticButton
                 variant="crimson"
-                cursorLabel="REGISTER"
                 onClick={() => {
                   const title = `${conference.name} (${conference.edition})`;
                   onClose();

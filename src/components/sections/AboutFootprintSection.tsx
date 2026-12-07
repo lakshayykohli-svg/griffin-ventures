@@ -196,7 +196,6 @@ function ChapterCard({
       type="button"
       onClick={onSelect}
       whileTap={{ scale: 0.99 }}
-      data-cursor="INSPECT"
       className={`w-full rounded-2xl border p-5 text-left transition-all duration-300 sm:rounded-3xl sm:p-7 ${
         active
           ? "border-[#BD1225] bg-[#121216] text-[#F5F4F0] shadow-[0_20px_50px_-24px_rgba(189,18,37,0.6)]"

@@ -109,7 +109,6 @@ export function GallerySection({ items }: GallerySectionProps) {
                 whileTap={{ scale: 0.985 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.5, delay: idx * 0.04 }}
-                data-cursor="OPEN"
                 className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-[#09090B] text-left transition-all duration-500 hover:border-[#BD1225]/70 sm:rounded-3xl ${mobileSpan} ${desktopSpan}`}
               >
                 <Image

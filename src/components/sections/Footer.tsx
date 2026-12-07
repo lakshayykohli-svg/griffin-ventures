@@ -151,7 +151,6 @@ export function Footer({ settings }: FooterProps) {
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  data-cursor="INSTAGRAM"
                   className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#121216]"
                 >
                   <Image

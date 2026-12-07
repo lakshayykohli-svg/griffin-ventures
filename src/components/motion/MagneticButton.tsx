@@ -8,7 +8,6 @@ interface MagneticButtonProps {
   onClick?: () => void;
   href?: string;
   variant?: "crimson" | "ghost-dark" | "ghost-light" | "obsidian";
-  cursorLabel?: string;
   className?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -20,7 +19,6 @@ export function MagneticButton({
   onClick,
   href,
   variant = "crimson",
-  cursorLabel = "EXPLORE",
   className = "",
   type = "button",
   disabled = false,
@@ -49,7 +47,7 @@ export function MagneticButton({
   };
 
   const baseStyles =
-    "group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-300 select-none";
+    "group relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-300 select-none";
 
   const variants: Record<NonNullable<MagneticButtonProps["variant"]>, string> = {
     crimson:
@@ -92,7 +90,6 @@ export function MagneticButton({
       whileTap={{ scale: 0.975 }}
       transition={{ type: "spring", stiffness: 280, damping: 20, mass: 0.3 }}
       className={className.includes("w-full") ? "block w-full sm:inline-block sm:w-auto" : "inline-block"}
-      data-cursor={cursorLabel}
     >
       {href ? (
         <a href={href} onClick={onClick} className={`${baseStyles} ${variants[variant]} ${className}`}>

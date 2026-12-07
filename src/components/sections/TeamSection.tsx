@@ -225,7 +225,6 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
           onMouseMove={handleTrackMouseMove}
           onMouseUp={stopDragging}
           onMouseLeave={stopDragging}
-          data-cursor="DRAG"
           className="mx-auto flex max-w-[1440px] snap-x snap-mandatory cursor-grab gap-4 overflow-x-auto px-4 pb-4 active:cursor-grabbing sm:snap-none sm:gap-5 sm:px-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {secretariat.map((member) => (
@@ -233,7 +232,6 @@ export function TeamSection({ founder, secretariat }: TeamSectionProps) {
               key={member.id}
               whileTap={{ scale: 0.985 }}
               onClick={() => openBioModal(member)}
-              data-cursor="READ BIO"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {

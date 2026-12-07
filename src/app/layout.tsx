@@ -14,7 +14,6 @@ import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
-import { CustomCursor } from "@/components/motion/CustomCursor";
 import { Preloader } from "@/components/motion/Preloader";
 
 export const metadata: Metadata = {
@@ -41,7 +40,6 @@ export default function RootLayout({
       <body className="bg-[#09090B] font-sans text-[#F5F4F0] antialiased">
         <SmoothScrollProvider>
           <Preloader />
-          <CustomCursor />
           {children}
         </SmoothScrollProvider>
       </body>

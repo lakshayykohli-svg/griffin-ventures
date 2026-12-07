@@ -79,14 +79,11 @@ body {
   border-color: var(--hairline-light);
 }
 
-/* Desktop custom cursor hiding when active */
-@media (hover: hover) and (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active [data-cursor] {
-    cursor: none !important;
-  }
+/* Ensure standard OS pointer hand on interactive controls */
+button:not(:disabled),
+a[href],
+[role="button"] {
+  cursor: pointer;
 }
 
 /* Custom sleek scrollbar */

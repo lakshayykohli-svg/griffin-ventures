@@ -35,7 +35,6 @@ function ConferenceCard({
       layout
       whileTap={{ scale: 0.985 }}
       onClick={onSelect}
-      data-cursor="VIEW EVENT"
       className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121216] transition-all duration-500 hover:border-[#BD1225]/70 hover:shadow-[0_24px_60px_-20px_rgba(189,18,37,0.4)] sm:rounded-3xl ${
         featured
           ? "w-full md:col-span-2 lg:grid lg:grid-cols-12"

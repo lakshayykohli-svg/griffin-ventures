@@ -11,7 +11,6 @@ interface PartnerMarqueeSectionProps {
 function PartnerChip({ school }: { school: PartnerSchool }) {
   return (
     <div
-      data-cursor="PARTNER"
       className="group flex max-w-[265px] shrink-0 items-center gap-3 rounded-2xl border border-white/10 bg-[#09090B]/90 px-3.5 py-2.5 transition-all duration-300 hover:border-[#BD1225] hover:bg-[#19080B] hover:shadow-[0_12px_32px_-12px_rgba(189,18,37,0.55)] active:scale-[0.98] sm:max-w-none sm:gap-4 sm:px-5 sm:py-3.5"
     >
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] font-mono text-[10px] font-semibold tracking-wider text-[#C9B38C] transition-colors duration-300 group-hover:border-[#D4AF37]/60 group-hover:bg-[#BD1225] group-hover:text-[#F5F4F0] sm:h-10 sm:w-10 sm:text-[11px]">

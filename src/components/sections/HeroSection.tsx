@@ -139,7 +139,6 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
           >
             <MagneticButton
               variant="crimson"
-              cursorLabel="EXPLORE"
               onClick={() => scrollTo("#conferences")}
               className="w-full justify-center px-6 py-3.5 text-sm font-semibold sm:w-auto sm:px-7"
             >
@@ -149,7 +148,6 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
 
             <MagneticButton
               variant="ghost-dark"
-              cursorLabel="PARTNER"
               onClick={onPartnerClick}
               className="w-full justify-center px-6 py-3.5 text-sm font-medium sm:w-auto sm:px-7"
             >
@@ -186,7 +184,6 @@ export function HeroSection({ content, onPartnerClick }: HeroSectionProps) {
         <button
           type="button"
           onClick={() => scrollTo("#marquee")}
-          data-cursor="SCROLL"
           aria-label={content.scrollCueLabel}
           className="group inline-flex shrink-0 items-center gap-2.5 font-mono text-[10px] tracking-[0.2em] text-[#8C8C94] uppercase transition-colors hover:text-[#F5F4F0]"
         >

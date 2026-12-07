@@ -36,7 +36,6 @@ function MetricBentoCard({ item, index }: { item: MetricItem; index: number }) {
       transition={{ duration: 0.65, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      data-cursor="IMPACT"
       className={`group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121216] p-5 transition-colors duration-300 active:border-[#BD1225]/70 hover:border-[#BD1225]/55 sm:rounded-3xl sm:p-9 ${spanClass}`}
     >
       {/* Dynamic Cursor-Tracking Crimson Radial Spotlight */}

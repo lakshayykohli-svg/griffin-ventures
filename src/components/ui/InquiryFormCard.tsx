@@ -338,7 +338,6 @@ export function InquiryFormCard({
         <button
           type="submit"
           disabled={submitting}
-          data-cursor="SUBMIT"
           className="flex w-full items-center justify-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#BD1225] px-6 py-3.5 text-sm font-semibold tracking-wide text-[#F5F4F0] shadow-[0_14px_34px_-10px_rgba(189,18,37,0.75)] transition-all hover:bg-[#D9162B] disabled:opacity-60"
         >
           {submitting ? (
